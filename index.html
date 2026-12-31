@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FavKarman — Havacılık ve Uzay Portalı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070d19;
@@ -23,12 +26,20 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
+    }
+    h1, h2, h3, .brand strong, .drawer-head strong, .modal-head strong {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .tag, .region-pill, .badge, .status-pill, .stat-card strong, .brand-eyebrow {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
     }
     .topbar {
       position: sticky;
@@ -57,9 +68,9 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
     }
-    .brand strong { font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand strong { font-size: 1.28rem; }
     .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
     button {
       background: var(--panel);
@@ -68,6 +79,7 @@
       padding: 0.5rem 0.9rem;
       border-radius: 10px;
       cursor: pointer;
+      font-family: inherit;
       font-size: 0.9rem;
       transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
     }
@@ -114,7 +126,7 @@
       transition: right 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .drawer.open { right: 0; }
-    .drawer-head {
+    .drawer-head, .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -147,20 +159,17 @@
       transition: opacity 0.26s ease, transform 0.26s ease;
     }
     .view.active { display: block; }
-    .view.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .view.visible { opacity: 1; transform: translateY(0); }
 
-    /* Ana sayfa (Landing) */
+    /* Ana sayfa */
     .hero {
       text-align: center;
       padding: 1.5rem 0 2.25rem;
     }
     .hero h1 {
-      margin: 0.4rem auto 0.85rem;
+      margin: 0.45rem auto 0.85rem;
       font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
+      line-height: 1.12;
       max-width: 18ch;
     }
     .hero p {
@@ -203,7 +212,7 @@
 
     .mission-section {
       display: grid;
-      gap: 1.5rem;
+      gap: 1.25rem;
       margin-top: 1rem;
       padding-bottom: 1.5rem;
     }
@@ -211,12 +220,12 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.5rem;
+      padding: 1.45rem 1.5rem;
     }
-    .mission-block h3 { margin: 0 0 0.45rem; font-size: 1.2rem; color: var(--accent); }
-    .mission-block p { margin: 0; color: var(--muted); }
+    .mission-block h3 { margin: 0 0 0.45rem; font-size: 1.15rem; color: var(--accent); }
+    .mission-block p { margin: 0; color: var(--muted); max-width: 72ch; }
 
-    /* Altbilgi (Footer) */
+    /* Altbilgi */
     .site-footer {
       margin-top: 3.5rem;
       border-top: 1px solid var(--border);
@@ -234,11 +243,11 @@
       color: var(--muted);
       font-size: 0.88rem;
     }
-    .footer-copy strong { color: var(--text); }
+    .footer-copy strong { color: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; }
     .footer-copy p { margin: 0.25rem 0 0; font-size: 0.83rem; }
     .footer-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-    /* Bülten / Haberler */
+    /* Bülten */
     .bulletin-head {
       display: flex;
       justify-content: space-between;
@@ -252,7 +261,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0.35rem 0.85rem;
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
     .stats {
@@ -295,7 +304,7 @@
       gap: 0.5rem;
       font-size: 0.88rem;
     }
-    .badge { font-size: 0.75rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; }
+    .badge { font-size: 0.72rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; white-space: nowrap; }
     .badge-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
     .badge-empty, .badge-disabled { background: rgba(234, 179, 8, 0.14); color: #fde047; }
     .badge-error { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
@@ -311,4 +320,553 @@
     }
     .toolbar { display: flex; gap: 0.55rem; flex-wrap: wrap; }
     input, select, textarea {
-      background: var(--panel
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    input[type="search"] { flex: 1 1 220px; }
+    .filters { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+
+    .grid { display: grid; gap: 1rem; }
+    article {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      transition: border-color 0.18s ease;
+    }
+    article:hover { border-color: rgba(56, 189, 248, 0.35); }
+    .card-top { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start; }
+    .meta { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted); }
+    .meta-sep { opacity: 0.5; }
+    .tag { background: var(--accent-soft); color: #7dd3fc; padding: 0.14rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.72rem; }
+    .region-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    article h2 {
+      margin: 0.6rem 0 0.45rem;
+      font-size: 1.18rem;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    article p { margin: 0 0 0.95rem; color: #cbd5e1; max-width: 72ch; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(35, 53, 84, 0.7);
+      padding-top: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.8rem; }
+    .btn-sm.saved { border-color: var(--fav); color: #fcd34d; background: rgba(245, 158, 11, 0.14); }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.75);
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(520px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
+    .empty {
+      background: var(--panel-2);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <span class="brand-eyebrow">Havacılık &amp; Uzay</span>
+        <strong>FavKarman</strong>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-primary" onclick="switchView('bulletin')">Bülten</button>
+        <button type="button" class="hamburger" id="menu-open" aria-label="Menüyü aç">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Yan menü">
+    <div class="drawer-head">
+      <strong>Menü</strong>
+      <button type="button" class="btn-sm" id="menu-close">Kapat</button>
+    </div>
+    <div class="drawer-nav">
+      <button type="button" onclick="switchView('home'); closeDrawer();">Ana Sayfa</button>
+      <button type="button" onclick="switchView('bulletin'); closeDrawer();">Tüm Bülten</button>
+      <button type="button" id="drawer-saved-btn">Kaydedilenler (<span id="drawer-saved-count">0</span>)</button>
+      <button type="button" id="drawer-report-btn">Hata / Düzeltme Bildir</button>
+    </div>
+    <div class="drawer-note">
+      Bölge kodları <strong>TR</strong> ve <strong>INT</strong> olarak korunur. Kaydedilenler tarayıcınızda saklanır.
+    </div>
+  </aside>
+
+  <main class="container">
+    <!-- ANA SAYFA -->
+    <section class="view active visible" id="view-home">
+      <div class="hero">
+        <div class="brand-eyebrow">Kármán Hattından Brifing</div>
+        <h1>Sınırın ötesine hızlı bakış</h1>
+        <p>
+          Sınırın ötesine hızlı bakış. Atmosferle uzayın buluştuğu Kármán hattından ilham alan FavKarman, uçuşun bittiği ve uzayın başladığı o kritik eşikten havacılık ile uzay dünyasından en taze gelişmeleri kısa, net ve hızlı okunan haberlerle sunar.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn-primary" onclick="switchView('bulletin')">Bültene Git →</button>
+          <a href="#amaclar" style="align-self:center; font-size:0.95rem;">Sayfanın amaçlarını incele</a>
+        </div>
+      </div>
+
+      <div class="domain-grid">
+        <article class="domain-card">
+          <img src="./docs/plane.jpg" alt="Taxi yapan Airbus A320 — Havacılık" loading="lazy" />
+          <div class="domain-body">
+            <h2>Havacılık (TR &amp; INT)</h2>
+            <p>Sivil havacılık otoriteleri, emniyet bültenleri, filo gelişmeleri ve operasyonel duyurular.</p>
+            <div><button type="button" class="btn-sm" onclick="openCategory('Havacılık')">Havacılık Haberleri →</button></div>
+          </div>
+        </article>
+
+        <article class="domain-card">
+          <img src="./docs/space.jpg" alt="Hubble Uzay Teleskobuyla Çekilen Kozmik Kayalıklar — Uzay" loading="lazy" />
+          <div class="domain-body">
+            <h2>Uzay (TR &amp; INT)</h2>
+            <p>Fırlatma programları, derin uzay görevleri, uydu sistemleri ve bilimsel araştırmalar.</p>
+            <div><button type="button" class="btn-sm" onclick="openCategory('Uzay')">Uzay Haberleri →</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mission-section" id="amaclar">
+        <div class="mission-block">
+          <h3>1. Dengeli ve Gürültüsüz Akış</h3>
+          <p>Kurumsal akışlardaki ihale, burs veya alakasız duyuruları ayıklayıp Havacılık ve Uzay arasında dengeli bir okuma sunuyoruz.</p>
+        </div>
+        <div class="mission-block">
+          <h3>2. Telif Saygılı Özetleme</h3>
+          <p>Tam metin kopyalamadan kısa özetler üretiyoruz ve her karttan doğrudan orijinal kaynağa yönlendiriyoruz.</p>
+        </div>
+        <div class="mission-block">
+          <h3>3. Topluluk Katkısı ve Hata Bildirimi</h3>
+          <p>Çeviri hatası, bozuk bağlantı veya eksik kaynak fark ettiğinizde sağ üstteki menüden tek adımda bildirebilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÜLTEN -->
+    <section class="view" id="view-bulletin">
+      <div class="bulletin-head">
+        <div>
+          <h1 style="margin:0;">Bülten Akışı</h1>
+          <p style="margin:0.2rem 0 0; color:var(--muted);">Filtrele, kaydet veya orijinal kaynağa geç.</p>
+        </div>
+        <span class="status-pill" id="updated">Veri bekleniyor...</span>
+      </div>
+
+      <section class="stats" id="stats"></section>
+
+      <details class="health">
+        <summary id="health-summary">Kaynak durumu yükleniyor...</summary>
+        <div class="health-list" id="health-list"></div>
+      </details>
+
+      <section class="controls">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Başlık, özet veya kaynakta ara..." />
+          <select id="region" aria-label="Bölge seç">
+            <option value="Tümü">Tüm Bölgeler (TR / INT)</option>
+          </select>
+          <select id="source-filter" aria-label="Kaynak seç">
+            <option value="Tümü">Tüm Kaynaklar</option>
+          </select>
+        </div>
+        <div class="filters" id="filters"></div>
+      </section>
+
+      <div class="grid" id="list"></div>
+    </section>
+
+    <!-- KAYDEDİLENLER -->
+    <section class="view" id="view-saved">
+      <div class="bulletin-head">
+        <div>
+          <h1 style="margin:0;">Kaydedilenler</h1>
+          <p style="margin:0.2rem 0 0; color:var(--muted);">Bu tarayıcıda yer imi olarak sakladığınız haberler.</p>
+        </div>
+        <button type="button" onclick="switchView('bulletin')">← Bültene Dön</button>
+      </div>
+      <div class="grid" id="saved-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-copy">
+        <strong>FavKarman</strong> — © 2026 Tüm hakları saklıdır.
+        <p>Özetler seçili RSS kaynaklarından otomatik oluşturulur; tam metin kopyalanmaz. Bölgeler: TR / INT.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="btn-sm" onclick="switchView('home')">Ana Sayfa</button>
+        <button type="button" class="btn-sm" onclick="switchView('bulletin')">Bülten</button>
+        <button type="button" class="btn-sm" onclick="switchView('saved')">Kaydedilenler</button>
+        <button type="button" class="btn-sm" onclick="document.getElementById('report-modal').classList.add('open')">Hata Bildir</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- HATA / DÜZELTME BİLDİRİMİ MODALI -->
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="report-title">Hata veya Düzeltme Bildir</strong>
+        <button type="button" class="btn-sm" id="report-close">Kapat</button>
+      </div>
+      <label style="display:grid; gap:0.35rem; font-size:0.9rem;">
+        Konu
+        <select id="report-type">
+          <option value="Çeviri / Özet Hatası">Çeviri / Özet Hatası</option>
+          <option value="Bozuk Kaynak / Link">Bozuk Kaynak / Link</option>
+          <option value="Kaynak Önerisi">Kaynak Önerisi</option>
+          <option value="Genel Geri Bildirim">Genel Geri Bildirim</option>
+        </select>
+      </label>
+      <label style="display:grid; gap:0.35rem; font-size:0.9rem;">
+        İlgili Haber Bağlantısı (opsiyonel)
+        <input id="report-url" type="url" placeholder="https://..." />
+      </label>
+      <label style="display:grid; gap:0.35rem; font-size:0.9rem;">
+        Açıklama
+        <textarea id="report-msg" rows="4" placeholder="Hangi haberde veya bölümde düzeltme gerekiyor?"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="report-copy">Metni Kopyala</button>
+        <button type="button" id="report-issue">GitHub Issue Aç</button>
+        <button type="button" class="btn-primary" id="report-mail">E-posta Gönder</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GITHUB_ISSUES_URL = "https://github.com/favy06/aero-brief/issues/new";
+    const CONTACT_EMAIL = "iletisim@ornek-alan-adi.com"; // Kendi adresinle değiştir
+
+    let items = [];
+    let counts = {};
+    let sourcesHealth = [];
+    let selectedCategory = "Tümü";
+    let selectedRegion = "Tümü";
+    let selectedSource = "Tümü";
+    let query = "";
+    let savedUrls = new Set(JSON.parse(localStorage.getItem("aero_brief_saved") || "[]"));
+
+    const HEALTH_LABELS = { empty: "Boş", disabled: "Kapalı", error: "Hata" };
+    const escapeHtml = (v = "") => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function switchView(name) {
+      const next = document.getElementById(`view-${name}`);
+      const current = document.querySelector(".view.active");
+      if (!next) return;
+
+      if (name === "saved") renderSaved();
+
+      if (current === next) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const showNext = () => {
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active", "visible"));
+        next.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add("visible")));
+      };
+
+      if (current) {
+        current.classList.remove("visible");
+        setTimeout(showNext, 160);
+      } else {
+        showNext();
+      }
+    }
+
+    function openCategory(cat) {
+      selectedCategory = cat;
+      switchView("bulletin");
+      render();
+    }
+
+    function openDrawer() {
+      document.getElementById("drawer").classList.add("open");
+      document.getElementById("drawer-backdrop").classList.add("open");
+    }
+    function closeDrawer() {
+      document.getElementById("drawer").classList.remove("open");
+      document.getElementById("drawer-backdrop").classList.remove("open");
+    }
+
+    function toggleSave(url) {
+      if (!url || url === "#") return;
+      if (savedUrls.has(url)) {
+        savedUrls.delete(url);
+        showToast("Kaydedilenlerden çıkarıldı");
+      } else {
+        savedUrls.add(url);
+        showToast("Kaydedilenlere eklendi");
+      }
+      localStorage.setItem("aero_brief_saved", JSON.stringify([...savedUrls]));
+      updateSavedCount();
+      renderStats();
+      render();
+      if (document.getElementById("view-saved").classList.contains("active")) renderSaved();
+    }
+
+    function updateSavedCount() {
+      document.getElementById("drawer-saved-count").textContent = savedUrls.size;
+    }
+
+    function formatDate(raw) {
+      if (!raw) return "";
+      const d = new Date(raw);
+      return Number.isNaN(d.getTime()) ? String(raw).slice(0, 16) : d.toLocaleDateString("tr-TR", { day:"2-digit", month:"short", year:"numeric" });
+    }
+
+    function readingMinutes(text = "") {
+      const words = String(text).trim().split(/\s+/).filter(Boolean).length;
+      return `${Math.max(1, Math.ceil(words / 45))} dk`;
+    }
+
+    function cardTemplate(x) {
+      const safeUrl = /^https?:\/\//i.test(x.url || "") ? x.url : "#";
+      const isSaved = savedUrls.has(safeUrl);
+      const dateStr = formatDate(x.published);
+      const metaParts = [
+        x.source ? escapeHtml(x.source) : "",
+        dateStr ? escapeHtml(dateStr) : "",
+        readingMinutes(x.summary)
+      ].filter(Boolean);
+
+      return `
+        <article>
+          <div class="card-top">
+            <div class="meta">
+              ${x.category ? `<span class="tag">${escapeHtml(x.category)}</span>` : ""}
+              ${x.region ? `<span class="region-pill">${escapeHtml(x.region)}</span>` : ""}
+              ${metaParts.map(part => `<span class="meta-sep">•</span><span>${part}</span>`).join("")}
+            </div>
+            <button type="button" class="btn-sm bookmark-btn ${isSaved ? "saved" : ""}" data-url="${escapeHtml(safeUrl)}">
+              ${isSaved ? "Kaydedildi" : "Kaydet"}
+            </button>
+          </div>
+          <h2>${escapeHtml(x.title || "Başlıksız haber")}</h2>
+          <p>${escapeHtml(x.summary || "")}</p>
+          <div class="card-footer">
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            <button type="button" class="btn-sm report-item-btn" data-url="${escapeHtml(safeUrl)}">Hata bildir</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardActions(root) {
+      root.querySelectorAll(".bookmark-btn").forEach(btn =>
+        btn.addEventListener("click", () => toggleSave(btn.getAttribute("data-url")))
+      );
+      root.querySelectorAll(".report-item-btn").forEach(btn =>
+        btn.addEventListener("click", () => {
+          document.getElementById("report-url").value = btn.getAttribute("data-url") || "";
+          document.getElementById("report-modal").classList.add("open");
+        })
+      );
+    }
+
+    function renderStats() {
+      const aviation = counts["Havacılık"] ?? items.filter(x => x.category === "Havacılık").length;
+      const space = counts["Uzay"] ?? items.filter(x => x.category === "Uzay").length;
+      document.getElementById("stats").innerHTML = `
+        <div class="stat-card"><span>Toplam</span><strong>${items.length}</strong></div>
+        <div class="stat-card"><span>Havacılık</span><strong>${aviation}</strong></div>
+        <div class="stat-card"><span>Uzay</span><strong>${space}</strong></div>
+        <div class="stat-card"><span>Kaydedilenler</span><strong>${savedUrls.size}</strong></div>
+      `;
+    }
+
+    function renderHealth() {
+      const summary = document.getElementById("health-summary");
+      const list = document.getElementById("health-list");
+      if (!sourcesHealth.length) {
+        summary.textContent = "Kaynak durumu bilgisi bulunmuyor";
+        list.innerHTML = "";
+        return;
+      }
+      const ok = sourcesHealth.filter(s => s.status === "ok").length;
+      summary.textContent = `Kaynak durumu: ${ok}/${sourcesHealth.length} aktif akış`;
+      list.innerHTML = sourcesHealth.map(s => {
+        const st = ["ok","empty","error","disabled"].includes(s.status) ? s.status : "empty";
+        const label = st === "ok" ? `${s.count} haber` : HEALTH_LABELS[st];
+        return `<div class="health-item"><span>${escapeHtml(s.name || s.id)}</span><span class="badge badge-${st}">${escapeHtml(label)}</span></div>`;
+      }).join("");
+    }
+
+    function populateDropdowns() {
+      const reg = document.getElementById("region");
+      const regions = [...new Set(items.map(x => x.region).filter(Boolean))].sort();
+      reg.innerHTML = '<option value="Tümü">Tüm Bölgeler (TR / INT)</option>' + regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+
+      const src = document.getElementById("source-filter");
+      const sources = [...new Set(items.map(x => x.source).filter(Boolean))].sort();
+      src.innerHTML = '<option value="Tümü">Tüm Kaynaklar</option>' + sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+    }
+
+    function render() {
+      const cats = ["Tümü", ...new Set(items.map(x => x.category).filter(Boolean))];
+      const filters = document.getElementById("filters");
+      filters.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.setAttribute("aria-pressed", String(cat === selectedCategory));
+        btn.onclick = () => { selectedCategory = cat; render(); };
+        filters.appendChild(btn);
+      });
+
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter(x =>
+        (selectedCategory === "Tümü" || x.category === selectedCategory) &&
+        (selectedRegion === "Tümü" || x.region === selectedRegion) &&
+        (selectedSource === "Tümü" || x.source === selectedSource) &&
+        (!q || `${x.title || ""} ${x.summary || ""} ${x.source || ""}`.toLowerCase().includes(q))
+      );
+
+      const list = document.getElementById("list");
+      list.innerHTML = filtered.length
+        ? filtered.map(cardTemplate).join("")
+        : '<div class="empty">Bu filtrelere uygun haber bulunamadı.</div>';
+      bindCardActions(list);
+    }
+
+    function renderSaved() {
+      const savedItems = items.filter(x => savedUrls.has(x.url));
+      const root = document.getElementById("saved-list");
+      root.innerHTML = savedItems.length
+        ? savedItems.map(cardTemplate).join("")
+        : '<div class="empty">Henüz kaydedilmiş haber yok. Bültendeki kartlardan "Kaydet" butonuna basabilirsin.</div>';
+      bindCardActions(root);
+    }
+
+    function buildReportText() {
+      const type = document.getElementById("report-type").value;
+      const url = document.getElementById("report-url").value.trim();
+      const msg = document.getElementById("report-msg").value.trim();
+      return `Tür: ${type}\nBağlantı: ${url || "-"}\nAçıklama: ${msg || "-"}`;
+    }
+
+    document.getElementById("menu-open").onclick = openDrawer;
+    document.getElementById("menu-close").onclick = closeDrawer;
+    document.getElementById("drawer-backdrop").onclick = closeDrawer;
+    document.getElementById("drawer-saved-btn").onclick = () => { closeDrawer(); switchView("saved"); };
+    document.getElementById("drawer-report-btn").onclick = () => { closeDrawer(); document.getElementById("report-modal").classList.add("open"); };
+    document.getElementById("report-close").onclick = () => document.getElementById("report-modal").classList.remove("open");
+
+    document.getElementById("report-copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(buildReportText());
+        showToast("Bildirim metni kopyalandı");
+      } catch {
+        showToast("Kopyalama başarısız");
+      }
+    };
+    document.getElementById("report-issue").onclick = () => {
+      const title = encodeURIComponent(`[FavKarman] ${document.getElementById("report-type").value}`);
+      const body = encodeURIComponent(buildReportText());
+      window.open(`${GITHUB_ISSUES_URL}?title=${title}&body=${body}`, "_blank", "noopener,noreferrer");
+    };
+    document.getElementById("report-mail").onclick = () => {
+      const subject = encodeURIComponent(`[FavKarman] ${document.getElementById("report-type").value}`);
+      const body = encodeURIComponent(buildReportText());
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    };
+
+    document.getElementById("search").oninput = e => { query = e.target.value; render(); };
+    document.getElementById("region").onchange = e => { selectedRegion = e.target.value; render(); };
+    document.getElementById("source-filter").onchange = e => { selectedSource = e.target.value; render(); };
+
+    updateSavedCount();
+
+    fetch(`./docs/news.json?v=${Date.now()}`, { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(d => {
+        items = Array.isArray(d.items) ? d.items : [];
+        counts = d.counts && typeof d.counts === "object" ? d.counts : {};
+        sourcesHealth = Array.isArray(d.sources_health) ? d.sources_health : [];
+        if (d.updated_at) {
+          const dt = new Date(d.updated_at);
+          document.getElementById("updated").textContent = "Güncel: " + dt.toLocaleString("tr-TR", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) + " TSİ";
+        }
+        renderStats();
+        renderHealth();
+        populateDropdowns();
+        render();
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Veri yüklenemedi";
+      });
+  </script>
+</body>
+</html>
