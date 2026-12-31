@@ -3,27 +3,135 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aero Brief — Havacılık ve Uzay</title>
+  <title>Aero Brief — Havacılık ve Uzay Haberleri</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #0b1120; color: #e2e8f0; }
-    header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #334155; padding-bottom: 1rem; gap: 1rem; flex-wrap: wrap; }
-    .filters { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
-    button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; }
+    :root {
+      --bg: #0b1120;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --tag: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="search"], select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input[type="search"] { flex: 1 1 240px; }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
     .grid { display: grid; gap: 1rem; }
-    article { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; }
-    .meta { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; }
-    .tag { background: #0284c7; color: #fff; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    a { color: #38bdf8; text-decoration: none; }
-    footer { margin-top: 2rem; font-size: 0.85rem; color: #94a3b8; border-top: 1px solid #334155; padding-top: 1rem; }
+    article {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    article h2 { margin: 0.25rem 0 0.5rem; font-size: 1.15rem; }
+    article p { margin: 0 0 0.75rem; color: #cbd5e1; }
+    .meta {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .tag {
+      background: var(--tag);
+      color: #fff;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .empty {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Aero Brief</h1>
+    <div>
+      <h1>Aero Brief</h1>
+      <p>Havacılık, savunma ve uzay gündeminden seçilmiş özetler</p>
+    </div>
     <span id="updated">Veri bekleniyor...</span>
   </header>
 
-  <div class="filters" id="filters"></div>
+  <section class="controls" aria-label="Haber filtreleri">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Başlık, özet veya kaynakta ara..." />
+      <select id="region" aria-label="Bölge seç">
+        <option value="Tümü">Tüm bölgeler</option>
+      </select>
+    </div>
+    <div class="filters" id="filters"></div>
+  </section>
+
   <main class="grid" id="list"></main>
 
   <footer>
@@ -32,45 +140,103 @@
 
   <script>
     let items = [];
-    let selected = "Tümü";
+    let selectedCategory = "Tümü";
+    let selectedRegion = "Tümü";
+    let query = "";
+
+    const escapeHtml = (v = "") =>
+      String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function populateRegions() {
+      const select = document.getElementById("region");
+      const regions = [...new Set(items.map(x => x.region).filter(Boolean))].sort();
+      select.innerHTML = '<option value="Tümü">Tüm bölgeler</option>' +
+        regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+      select.value = regions.includes(selectedRegion) ? selectedRegion : "Tümü";
+      selectedRegion = select.value;
+    }
 
     function render() {
-      const cats = ["Tümü", ...new Set(items.map(x => x.category))];
+      const categories = ["Tümü", ...new Set(items.map(x => x.category).filter(Boolean))];
       const filters = document.getElementById("filters");
       filters.innerHTML = "";
-      cats.forEach(c => {
+
+      categories.forEach(cat => {
         const btn = document.createElement("button");
-        btn.textContent = c;
-        btn.onclick = () => { selected = c; render(); };
-        if (c === selected) btn.style.borderColor = "#38bdf8";
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.setAttribute("aria-pressed", String(cat === selectedCategory));
+        btn.onclick = () => {
+          selectedCategory = cat;
+          render();
+        };
         filters.appendChild(btn);
       });
 
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter(x => {
+        const matchCat = selectedCategory === "Tümü" || x.category === selectedCategory;
+        const matchReg = selectedRegion === "Tümü" || x.region === selectedRegion;
+        const haystack = `${x.title || ""} ${x.summary || ""} ${x.source || ""}`.toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+        return matchCat && matchReg && matchQuery;
+      });
+
       const list = document.getElementById("list");
-      const view = items.filter(x => selected === "Tümü" || x.category === selected);
-      list.innerHTML = view.map(x => `
-        <article>
-          <div class="meta">
-            <span class="tag">${x.category}</span>
-            <span>${x.region}</span>
-            <span>${x.source}</span>
-          </div>
-          <h2>${x.title}</h2>
-          <p>${x.summary}</p>
-          <a href="${x.url}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
-        </article>
-      `).join("");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">Seçili filtrelere uygun haber bulunamadı.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(x => {
+        const safeUrl = /^https?:\/\//i.test(x.url || "") ? x.url : "#";
+        return `
+          <article>
+            <div class="meta">
+              ${x.category ? `<span class="tag">${escapeHtml(x.category)}</span>` : ""}
+              ${x.region ? `<span>${escapeHtml(x.region)}</span>` : ""}
+              ${x.source ? `<span>${escapeHtml(x.source)}</span>` : ""}
+            </div>
+            <h2>${escapeHtml(x.title || "Başlıksız haber")}</h2>
+            <p>${escapeHtml(x.summary || "")}</p>
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+          </article>
+        `;
+      }).join("");
     }
 
-    fetch("./docs/news.json")
-      .then(r => r.json())
+    document.getElementById("search").addEventListener("input", e => {
+      query = e.target.value;
+      render();
+    });
+
+    document.getElementById("region").addEventListener("change", e => {
+      selectedRegion = e.target.value;
+      render();
+    });
+
+    fetch("./docs/news.json", { cache: "no-store" })
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then(d => {
-        items = d.items || [];
-        document.getElementById("updated").textContent = "Son güncelleme: " + (d.updated_at || "").slice(0, 16).replace("T", " ");
+        items = Array.isArray(d.items) ? d.items : [];
+        const stamp = (d.updated_at || "").slice(0, 16).replace("T", " ");
+        document.getElementById("updated").textContent = stamp
+          ? `Son güncelleme: ${stamp}`
+          : `${items.length} haber yüklendi`;
+        populateRegions();
         render();
       })
-      .catch(() => {
-        document.getElementById("updated").textContent = "Henüz news.json oluşmadı";
+      .catch(err => {
+        document.getElementById("updated").textContent = `Veri yüklenemedi (${err.message})`;
+        document.getElementById("list").innerHTML =
+          '<div class="empty"><code>./docs/news.json</code> okunamadı. Workflow çıktısını kontrol edin.</div>';
       });
   </script>
 </body>
