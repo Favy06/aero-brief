@@ -6,7 +6,7 @@
     "region": "TR",
     "tier": "resmi",
     "enabled": true,
-    "url": "http://web.shgm.gov.tr/rss.php?tr/duyurular"
+    "url": "https://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
     "id": "nasa-havacilik",
@@ -15,7 +15,7 @@
     "region": "INT",
     "tier": "resmi",
     "enabled": true,
-    "url": "http://www.nasa.gov/rss/aeronautics.rss"
+    "url": "https://www.nasa.gov/rss/aeronautics.rss"
   },
   {
     "id": "easa",
@@ -24,7 +24,7 @@
     "region": "INT",
     "tier": "resmi",
     "enabled": false,
-    "url": null
+    "url": "https://www.easa.europa.eu/en/newsroom-and-events/news.rss"
   },
   {
     "id": "tubitak",
@@ -51,7 +51,7 @@
     "region": "INT",
     "tier": "resmi",
     "enabled": false,
-    "url": null
+    "url": "https://www.nasa.gov/2026-news-releases"
   },
   {
     "id": "tua",
@@ -63,12 +63,12 @@
     "url": "https://tua.gov.tr/tr/haberler/rss.xml"
   },
   {
-  "id": "icao"
-  "name": "ICAO",
-  "category": "Havacılık",
-  "region": "INT",
-  "tier": "resmi",
-  "enabled": "true",
-  "url": "https://www.icao.int/news.rss.xml"
+    "id": "icao",
+    "name": "ICAO",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "url": "https://www.icao.int/news.rss.xml"
   }
-  ]
+]
