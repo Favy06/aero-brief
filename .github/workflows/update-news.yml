@@ -21,47 +21,108 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install feedparser
+        run: pip install feedparser deep-translator
 
       - name: Fetch feeds to docs/news.json
         run: |
           python - <<'EOF'
-          import datetime, json, os, re, feedparser
+          import datetime, json, os, re, time, feedparser
+          from deep_translator import GoogleTranslator
+
+          translator = GoogleTranslator(source="auto", target="tr")
 
           def clean_text(raw):
               txt = re.sub(r"<[^>]+>", " ", raw or "")
               return re.sub(r"\s+", " ", txt).strip()
 
+          def first_sentences(text, max_chars=190):
+              if not text:
+                  return ""
+              parts = re.split(r"(?<=[.!?])\s+", text)
+              out = ""
+              for p in parts:
+                  if len(out) + len(p) <= max_chars:
+                      out = (out + " " + p).strip()
+                  else:
+                      break
+              if not out:
+                  out = text[:max_chars].rsplit(" ", 1)[0].strip() + "..."
+              return out
+
+          def to_tr(text, region):
+              if not text or region == "TR":
+                  return text
+              try:
+                  time.sleep(0.4)
+                  return clean_text(translator.translate(text[:450])) or text
+              except Exception:
+                  return text
+
           with open("data/feeds.json", "r", encoding="utf-8") as f:
               feeds = json.load(f)
 
-          items = []
+          buckets = {}
+          seen_urls = set()
+
           for feed in feeds:
               url = (feed.get("url") or "").strip()
               if not url or url.startswith("BURAYA_"):
                   continue
-              parsed = feedparser.parse(url)
-              for entry in parsed.entries[:5]:
-                  title = clean_text(entry.get("title", ""))
+              try:
+                  parsed = feedparser.parse(url, agent="AeroBriefBot/1.0")
+              except Exception:
+                  continue
+
+              cat = feed.get("category", "Genel")
+              region = feed.get("region", "INT")
+              source = feed.get("name", "Kaynak")
+              buckets.setdefault(cat, [])
+
+              for entry in (parsed.entries or [])[:6]:
+                  raw_title = clean_text(entry.get("title", ""))
                   link = (entry.get("link") or "").strip()
-                  if not title or not link:
+                  if not raw_title or not link.startswith(("http://", "https://")) or link in seen_urls:
                       continue
-                  desc = clean_text(entry.get("summary", entry.get("description", "")))
-                  summary = desc[:220] + ("..." if len(desc) > 220 else "")
-                  items.append({
-                      "title": title,
-                      "summary": summary,
-                      "category": feed.get("category", "Genel"),
-                      "region": feed.get("region", "INT"),
-                      "source": feed.get("name", "Kaynak"),
+                  seen_urls.add(link)
+
+                  raw_desc = clean_text(entry.get("summary", entry.get("description", "")))
+                  short_desc = first_sentences(raw_desc, max_chars=190)
+
+                  title_tr = to_tr(raw_title, region)
+                  desc_tr = to_tr(short_desc, region)
+
+                  # Telif dostu kısa bülten özeti (tam metin kopyalanmaz, kaynağa yönlendirir)
+                  if desc_tr:
+                      safe_summary = f"{source} duyurusuna göre: {desc_tr} Ayrıntılar orijinal kaynakta yer alıyor."
+                  else:
+                      safe_summary = f"{source} tarafından yayımlanan güncel gelişme. Ayrıntılar için resmi bağlantıya geçebilirsiniz."
+
+                  buckets[cat].append({
+                      "title": title_tr,
+                      "summary": safe_summary,
+                      "category": cat,
+                      "region": region,
+                      "source": source,
                       "url": link,
                       "published": entry.get("published", ""),
                   })
 
+          # Havacılık ve Uzay kategorilerini eşit oranda karıştır
+          balanced = []
+          queues = [list(v) for v in buckets.values() if v]
+          while queues and len(balanced) < 30:
+              next_queues = []
+              for q in queues:
+                  if q and len(balanced) < 30:
+                      balanced.append(q.pop(0))
+                  if q:
+                      next_queues.append(q)
+              queues = next_queues
+
           os.makedirs("docs", exist_ok=True)
           out = {
               "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "items": items[:30],
+              "items": balanced,
           }
           with open("docs/news.json", "w", encoding="utf-8") as f:
               json.dump(out, f, ensure_ascii=False, indent=2)
