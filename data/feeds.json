@@ -3,25 +3,25 @@
     "name": "SHGM Duyurular",
     "category": "Havacılık",
     "region": "TR",
-    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+    "url": "http://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
-    "name": "TUA / TÜBİTAK UZAY",
+    "name": "TÜBİTAK Genel",
     "category": "Uzay",
     "region": "TR",
-    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+    "url": "https://www.tubitak.gov.tr/rss.xml"
   },
   {
     "name": "EASA News",
     "category": "Havacılık",
     "region": "INT",
-    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+    "url": null
   },
   {
     "name": "NASA Aeronautics",
     "category": "Havacılık",
     "region": "INT",
-    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+    "url": "http://www.nasa.gov/rss/aeronautics.rss"
   },
   {
     "name": "ESA Top News",
