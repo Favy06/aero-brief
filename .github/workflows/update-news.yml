@@ -1,0 +1,76 @@
+name: Update Aero Brief
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install feedparser
+
+      - name: Fetch feeds to docs/news.json
+        run: |
+          python - <<'EOF'
+          import datetime, json, os, re, feedparser
+
+          def clean_text(raw):
+              txt = re.sub(r"<[^>]+>", " ", raw or "")
+              return re.sub(r"\s+", " ", txt).strip()
+
+          with open("data/feeds.json", "r", encoding="utf-8") as f:
+              feeds = json.load(f)
+
+          items = []
+          for feed in feeds:
+              url = (feed.get("url") or "").strip()
+              if not url or url.startswith("BURAYA_"):
+                  continue
+              parsed = feedparser.parse(url)
+              for entry in parsed.entries[:5]:
+                  title = clean_text(entry.get("title", ""))
+                  link = (entry.get("link") or "").strip()
+                  if not title or not link:
+                      continue
+                  desc = clean_text(entry.get("summary", entry.get("description", "")))
+                  summary = desc[:220] + ("..." if len(desc) > 220 else "")
+                  items.append({
+                      "title": title,
+                      "summary": summary,
+                      "category": feed.get("category", "Genel"),
+                      "region": feed.get("region", "INT"),
+                      "source": feed.get("name", "Kaynak"),
+                      "url": link,
+                      "published": entry.get("published", ""),
+                  })
+
+          os.makedirs("docs", exist_ok=True)
+          out = {
+              "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "items": items[:30],
+          }
+          with open("docs/news.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit news.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/news.json
+          git diff --staged --quiet || git commit -m "chore: update news.json"
+          git push
