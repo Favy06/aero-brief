@@ -1,0 +1,32 @@
+[
+  {
+    "name": "SHGM Duyurular",
+    "category": "Havacılık",
+    "region": "TR",
+    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+  },
+  {
+    "name": "TUA / TÜBİTAK UZAY",
+    "category": "Uzay",
+    "region": "TR",
+    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+  },
+  {
+    "name": "EASA News",
+    "category": "Havacılık",
+    "region": "INT",
+    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+  },
+  {
+    "name": "NASA Aeronautics",
+    "category": "Havacılık",
+    "region": "INT",
+    "url": "BURAYA_DOGRULANMIS_RSS_URL"
+  },
+  {
+    "name": "ESA Top News",
+    "category": "Uzay",
+    "region": "INT",
+    "url": "https://www.esa.int/rssfeed/TopNews"
+  }
+]
