@@ -1,32 +1,56 @@
 [
   {
+    "id": "shgm-duyurular",
     "name": "SHGM Duyurular",
     "category": "Havacılık",
     "region": "TR",
+    "tier": "resmi",
+    "enabled": true,
     "url": "http://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
-    "name": "TÜBİTAK Genel",
-    "category": "Uzay",
-    "region": "TR",
-    "url": "https://www.tubitak.gov.tr/rss.xml"
-  },
-  {
-    "name": "EASA News",
-    "category": "Havacılık",
-    "region": "INT",
-    "url": null
-  },
-  {
+    "id": "nasa-aeronautics",
     "name": "NASA Aeronautics",
     "category": "Havacılık",
     "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
     "url": "http://www.nasa.gov/rss/aeronautics.rss"
   },
   {
+    "id": "easa-news",
+    "name": "EASA News",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": false,
+    "url": null
+  },
+  {
+    "id": "tubitak-genel",
+    "name": "TÜBİTAK Genel",
+    "category": "Uzay",
+    "region": "TR",
+    "tier": "resmi",
+    "enabled": true,
+    "url": "https://www.tubitak.gov.tr/rss.xml"
+  },
+  {
+    "id": "esa-top-news",
     "name": "ESA Top News",
     "category": "Uzay",
     "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
     "url": "https://www.esa.int/rssfeed/TopNews"
+  },
+  {
+    "id": "nasa-breaking-news",
+    "name": "NASA Breaking News",
+    "category": "Uzay",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": false,
+    "url": null
   }
 ]
