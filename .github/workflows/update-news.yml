@@ -31,11 +31,25 @@ jobs:
 
           translator = GoogleTranslator(source="auto", target="tr")
 
+          # Gürültü filtreleri (genel kurum duyurularındaki alakasız içerikleri eler)
+          BLOCK_WORDS = (
+              "ödül", "teşvik ödülü", "hizmet ödülü", "burs", "ihale",
+              "personel alımı", "kadro", "sınav sonucu", "sempozyum",
+              "çalıştay", "kvkk", "tebliğ", "yönetmelik eki"
+          )
+          AERO_SPACE_WORDS = (
+              "havacılık", "uçak", "havalimanı", "icao", "shgm", "easa", "faa",
+              "iha", "siha", "jet", "motor", "emniyet", "uçuş", "pilot", "kargo",
+              "uzay", "roket", "uydu", "yörünge", "teleskop", "mars", "ay",
+              "iss", "nasa", "esa", "spacex", "fırlatma", "astronot", "gezegen",
+              "galaksi", "göktaşı", "asteroid", "artemis", "starship", "falcon"
+          )
+
           def clean_text(raw):
               txt = re.sub(r"<[^>]+>", " ", raw or "")
               return re.sub(r"\s+", " ", txt).strip()
 
-          def first_sentences(text, max_chars=190):
+          def first_sentences(text, max_chars=200):
               if not text:
                   return ""
               parts = re.split(r"(?<=[.!?])\s+", text)
@@ -57,6 +71,15 @@ jobs:
                   return clean_text(translator.translate(text[:450])) or text
               except Exception:
                   return text
+
+          def is_relevant(title_tr, desc_tr, source):
+              haystack = f"{title_tr} {desc_tr}".lower()
+              if any(w in haystack for w in BLOCK_WORDS):
+                  return False
+              # Genel kurum akışlarında (örn. TÜBİTAK Genel) mutlaka havacılık/uzay terimi ara
+              if "genel" in source.lower():
+                  return any(w in haystack for w in AERO_SPACE_WORDS)
+              return True
 
           with open("data/feeds.json", "r", encoding="utf-8") as f:
               feeds = json.load(f)
@@ -100,7 +123,7 @@ jobs:
               buckets.setdefault(cat, [])
               added_for_source = 0
 
-              for entry in (parsed.entries or [])[:6]:
+              for entry in (parsed.entries or [])[:8]:
                   raw_title = clean_text(entry.get("title", ""))
                   link = (entry.get("link") or "").strip()
                   norm_title = raw_title.lower()
@@ -117,15 +140,24 @@ jobs:
                   seen_titles.add(norm_title)
 
                   raw_desc = clean_text(entry.get("summary", entry.get("description", "")))
-                  short_desc = first_sentences(raw_desc, max_chars=190)
+                  # Özet başlıkla aynı cümleyle başlıyorsa tekrar eden başlığı kes
+                  if raw_desc.lower().startswith(norm_title):
+                      raw_desc = raw_desc[len(raw_title):].lstrip(" :-–—.,")
 
+                  short_desc = first_sentences(raw_desc, max_chars=200)
                   title_tr = to_tr(raw_title, region)
                   desc_tr = to_tr(short_desc, region)
 
+                  if desc_tr.lower().startswith(title_tr.lower()):
+                      desc_tr = desc_tr[len(title_tr):].lstrip(" :-–—.,")
+
+                  if not is_relevant(title_tr, desc_tr, source):
+                      continue
+
                   if desc_tr:
-                      safe_summary = f"{source} duyurusuna göre: {desc_tr} Ayrıntılar orijinal kaynakta yer alıyor."
+                      safe_summary = f"{desc_tr} (Kaynak: {source})"
                   else:
-                      safe_summary = f"{source} tarafından yayımlanan güncel gelişme. Ayrıntılar için resmi bağlantıya geçebilirsiniz."
+                      safe_summary = f"{source} tarafından yayımlanan güncel gelişme."
 
                   buckets[cat].append({
                       "title": title_tr,
@@ -138,6 +170,8 @@ jobs:
                       "published": entry.get("published", ""),
                   })
                   added_for_source += 1
+                  if added_for_source >= 6:
+                      break
 
               sources_health.append({
                   "id": feed_id,
