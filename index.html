@@ -8,16 +8,20 @@
     :root {
       --bg: #0b1120;
       --panel: #1e293b;
+      --panel-2: #0f172a;
       --border: #334155;
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --tag: #0284c7;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --err: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 960px;
+      max-width: 980px;
       margin: 2rem auto;
       padding: 0 1rem;
       background: var(--bg);
@@ -27,18 +31,81 @@
     header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-start;
       border-bottom: 1px solid var(--border);
       padding-bottom: 1rem;
       gap: 1rem;
       flex-wrap: wrap;
     }
+    header h1 { margin: 0; font-size: 1.75rem; }
     header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .status-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stats {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 0.5rem;
+    }
+    .stat-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .stat-pill strong { color: var(--accent); }
+    details.health {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+    details.health summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .health-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .health-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-empty, .badge-disabled { background: rgba(234, 179, 8, 0.16); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.35); }
+    .badge-error { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
     .controls {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      margin: 1rem 0 1.25rem;
+      margin: 0.75rem 0 1.25rem;
     }
     .toolbar {
       display: flex;
@@ -76,23 +143,33 @@
       border-radius: 12px;
       padding: 1.1rem;
     }
-    article h2 { margin: 0.25rem 0 0.5rem; font-size: 1.15rem; }
+    article h2 { margin: 0.45rem 0 0.5rem; font-size: 1.15rem; }
     article p { margin: 0 0 0.75rem; color: #cbd5e1; }
     .meta {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
     .tag {
       background: var(--tag);
       color: #fff;
-      padding: 0.15rem 0.6rem;
+      padding: 0.14rem 0.6rem;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
+    }
+    .tier {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #bae6fd;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
     }
     a { color: var(--accent); text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
@@ -117,10 +194,19 @@
   <header>
     <div>
       <h1>Aero Brief</h1>
-      <p>Havacılık, savunma ve uzay gündeminden seçilmiş özetler</p>
+      <p>Havacılık, savunma ve uzay gündeminden özgünleştirilmiş kısa bülten özetleri</p>
     </div>
-    <span id="updated">Veri bekleniyor...</span>
+    <div class="status-box">
+      <span id="updated">Veri bekleniyor...</span>
+    </div>
   </header>
+
+  <section class="stats" id="stats" aria-label="Haber dağılımı"></section>
+
+  <details class="health" id="health-panel">
+    <summary id="health-summary">Kaynak durumu yükleniyor...</summary>
+    <div class="health-list" id="health-list"></div>
+  </details>
 
   <section class="controls" aria-label="Haber filtreleri">
     <div class="toolbar">
@@ -135,11 +221,13 @@
   <main class="grid" id="list"></main>
 
   <footer>
-    İçerikler seçili RSS kaynaklarından özetlenip kaynak bağlantısıyla sunulur.
+    İçerikler seçili resmi RSS kaynaklarından özetlenip kaynak bağlantısıyla sunulur. Tam metin kopyalanmaz.
   </footer>
 
   <script>
     let items = [];
+    let counts = {};
+    let sourcesHealth = [];
     let selectedCategory = "Tümü";
     let selectedRegion = "Tümü";
     let query = "";
@@ -150,6 +238,48 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+
+    function formatDate(raw) {
+      if (!raw) return "";
+      const d = new Date(raw);
+      if (Number.isNaN(d.getTime())) return String(raw).slice(0, 16);
+      return d.toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function renderStats() {
+      const statsEl = document.getElementById("stats");
+      const total = items.length;
+      const aviation = counts["Havacılık"] ?? items.filter(x => x.category === "Havacılık").length;
+      const space = counts["Uzay"] ?? items.filter(x => x.category === "Uzay").length;
+
+      statsEl.innerHTML = `
+        <span class="stat-pill">Toplam: <strong>${total}</strong></span>
+        <span class="stat-pill">Havacılık: <strong>${aviation}</strong></span>
+        <span class="stat-pill">Uzay: <strong>${space}</strong></span>
+      `;
+    }
+
+    function renderHealth() {
+      const summaryEl = document.getElementById("health-summary");
+      const listEl = document.getElementById("health-list");
+      if (!sourcesHealth.length) {
+        summaryEl.textContent = "Kaynak durumu bilgisi bulunmuyor";
+        listEl.innerHTML = "";
+        return;
+      }
+      const okCount = sourcesHealth.filter(s => s.status === "ok").length;
+      summaryEl.textContent = `Kaynak durumu: ${okCount}/${sourcesHealth.length} aktif akış (detay için tıkla)`;
+      listEl.innerHTML = sourcesHealth.map(s => {
+        const st = ["ok", "empty", "error", "disabled"].includes(s.status) ? s.status : "empty";
+        const label = st === "ok" ? `${s.count} haber` : st;
+        return `
+          <div class="health-item">
+            <span>${escapeHtml(s.name || s.id || "Kaynak")}</span>
+            <span class="badge badge-${st}">${escapeHtml(label)}</span>
+          </div>
+        `;
+      }).join("");
+    }
 
     function populateRegions() {
       const select = document.getElementById("region");
@@ -194,12 +324,15 @@
 
       list.innerHTML = filtered.map(x => {
         const safeUrl = /^https?:\/\//i.test(x.url || "") ? x.url : "#";
+        const dateStr = formatDate(x.published);
         return `
           <article>
             <div class="meta">
               ${x.category ? `<span class="tag">${escapeHtml(x.category)}</span>` : ""}
+              ${x.tier ? `<span class="tier">${escapeHtml(x.tier)}</span>` : ""}
               ${x.region ? `<span>${escapeHtml(x.region)}</span>` : ""}
               ${x.source ? `<span>${escapeHtml(x.source)}</span>` : ""}
+              ${dateStr ? `<span>• ${escapeHtml(dateStr)}</span>` : ""}
             </div>
             <h2>${escapeHtml(x.title || "Başlıksız haber")}</h2>
             <p>${escapeHtml(x.summary || "")}</p>
@@ -226,10 +359,14 @@
       })
       .then(d => {
         items = Array.isArray(d.items) ? d.items : [];
+        counts = d.counts && typeof d.counts === "object" ? d.counts : {};
+        sourcesHealth = Array.isArray(d.sources_health) ? d.sources_health : [];
         const stamp = (d.updated_at || "").slice(0, 16).replace("T", " ");
         document.getElementById("updated").textContent = stamp
-          ? `Son güncelleme: ${stamp}`
+          ? `Son güncelleme: ${stamp} UTC`
           : `${items.length} haber yüklendi`;
+        renderStats();
+        renderHealth();
         populateRegions();
         render();
       })
