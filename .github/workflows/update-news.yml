@@ -76,7 +76,7 @@ jobs:
               haystack = f"{title_tr} {desc_tr}".lower()
               if any(w in haystack for w in BLOCK_WORDS):
                   return False
-              # Genel kurum akışlarında (örn. TÜBİTAK Genel) mutlaka havacılık/uzay terimi ara
+              # Genel kurum akışlarında (örn. TÜBİTAK) mutlaka havacılık/uzay terimi ara
               if "genel" in source.lower():
                   return any(w in haystack for w in AERO_SPACE_WORDS)
               return True
