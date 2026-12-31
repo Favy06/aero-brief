@@ -1,7 +1,7 @@
 [
   {
-    "id": "shgm-duyurular",
-    "name": "SHGM Duyurular",
+    "id": "shgm",
+    "name": "SHGM",
     "category": "Havacılık",
     "region": "TR",
     "tier": "resmi",
@@ -9,8 +9,8 @@
     "url": "http://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
-    "id": "nasa-aeronautics",
-    "name": "NASA Aeronautics",
+    "id": "nasa-havacilik",
+    "name": "NASA Havacılık",
     "category": "Havacılık",
     "region": "INT",
     "tier": "resmi",
@@ -18,8 +18,8 @@
     "url": "http://www.nasa.gov/rss/aeronautics.rss"
   },
   {
-    "id": "easa-news",
-    "name": "EASA News",
+    "id": "easa",
+    "name": "EASA",
     "category": "Havacılık",
     "region": "INT",
     "tier": "resmi",
@@ -27,17 +27,17 @@
     "url": null
   },
   {
-    "id": "tubitak-genel",
-    "name": "TÜBİTAK Genel",
+    "id": "tubitak",
+    "name": "TÜBİTAK",
     "category": "Uzay",
     "region": "TR",
     "tier": "resmi",
     "enabled": true,
-    "url": "https://www.tubitak.gov.tr/rss.xml"
+    "url": "https://www.tubitak.gov.tr/haberler/rss.xml"
   },
   {
-    "id": "esa-top-news",
-    "name": "ESA Top News",
+    "id": "esa-haberler",
+    "name": "ESA Haberler",
     "category": "Uzay",
     "region": "INT",
     "tier": "resmi",
@@ -45,12 +45,30 @@
     "url": "https://www.esa.int/rssfeed/TopNews"
   },
   {
-    "id": "nasa-breaking-news",
-    "name": "NASA Breaking News",
+    "id": "nasa-son-dakika-gelismeleri",
+    "name": "NASA Son Dakika Gelişmeleri",
     "category": "Uzay",
     "region": "INT",
     "tier": "resmi",
     "enabled": false,
     "url": null
+  },
+  {
+    "id": "tua",
+    "name": "TUA",
+    "category": "Uzay",
+    "region": "TR",
+    "tier": "resmi",
+    "enabled": false,
+    "url": "https://tua.gov.tr/tr/haberler/rss.xml"
+  },
+  {
+  "id": "icao"
+  "name": "ICAO",
+  "category": "Havacılık",
+  "region": "INT",
+  "tier": "resmi",
+  "enabled": "true",
+  "url": "https://www.icao.int/news.rss.xml"
   }
-]
+  ]
