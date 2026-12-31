@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aero Brief — Havacılık ve Uzay</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #0b1120; color: #e2e8f0; }
+    header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #334155; padding-bottom: 1rem; gap: 1rem; flex-wrap: wrap; }
+    .filters { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+    button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; }
+    .grid { display: grid; gap: 1rem; }
+    article { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; }
+    .meta { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; }
+    .tag { background: #0284c7; color: #fff; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    a { color: #38bdf8; text-decoration: none; }
+    footer { margin-top: 2rem; font-size: 0.85rem; color: #94a3b8; border-top: 1px solid #334155; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aero Brief</h1>
+    <span id="updated">Veri bekleniyor...</span>
+  </header>
+
+  <div class="filters" id="filters"></div>
+  <main class="grid" id="list"></main>
+
+  <footer>
+    İçerikler seçili RSS kaynaklarından özetlenip kaynak bağlantısıyla sunulur.
+  </footer>
+
+  <script>
+    let items = [];
+    let selected = "Tümü";
+
+    function render() {
+      const cats = ["Tümü", ...new Set(items.map(x => x.category))];
+      const filters = document.getElementById("filters");
+      filters.innerHTML = "";
+      cats.forEach(c => {
+        const btn = document.createElement("button");
+        btn.textContent = c;
+        btn.onclick = () => { selected = c; render(); };
+        if (c === selected) btn.style.borderColor = "#38bdf8";
+        filters.appendChild(btn);
+      });
+
+      const list = document.getElementById("list");
+      const view = items.filter(x => selected === "Tümü" || x.category === selected);
+      list.innerHTML = view.map(x => `
+        <article>
+          <div class="meta">
+            <span class="tag">${x.category}</span>
+            <span>${x.region}</span>
+            <span>${x.source}</span>
+          </div>
+          <h2>${x.title}</h2>
+          <p>${x.summary}</p>
+          <a href="${x.url}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+        </article>
+      `).join("");
+    }
+
+    fetch("./docs/news.json")
+      .then(r => r.json())
+      .then(d => {
+        items = d.items || [];
+        document.getElementById("updated").textContent = "Son güncelleme: " + (d.updated_at || "").slice(0, 16).replace("T", " ");
+        render();
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Henüz news.json oluşmadı";
+      });
+  </script>
+</body>
+</html>
