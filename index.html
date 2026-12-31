@@ -4,11 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FavKarman — Havacılık ve Uzay Portalı</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("favkarman_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = (saved === "light" || saved === "dark") ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
+    :root,
+    [data-theme="dark"] {
       --bg: #070d19;
       --panel: #111c30;
       --panel-2: #0c1526;
@@ -17,8 +30,47 @@
       --muted: #93a6c4;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-hover: rgba(56, 189, 248, 0.5);
+      --btn-primary-text: #ffffff;
+      --topbar-bg: rgba(7, 13, 25, 0.86);
+      --footer-bg: rgba(12, 21, 38, 0.65);
+      --backdrop-bg: rgba(2, 6, 15, 0.65);
+      --modal-backdrop-bg: rgba(2, 6, 15, 0.75);
+      --hero-glow: rgba(56, 189, 248, 0.12);
+      --card-footer-border: rgba(35, 53, 84, 0.7);
+      --article-body: #cbd5e1;
+      --tag-text: #7dd3fc;
       --fav: #f59e0b;
+      --fav-bg: rgba(245, 158, 11, 0.14);
+      --fav-text: #fcd34d;
+      --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-duration: 0.38s;
     }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel-2: #eaf0f8;
+      --border: #d0dceb;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-hover: rgba(2, 132, 199, 0.45);
+      --btn-primary-text: #0f172a;
+      --topbar-bg: rgba(244, 247, 251, 0.88);
+      --footer-bg: rgba(234, 240, 248, 0.85);
+      --backdrop-bg: rgba(15, 23, 42, 0.42);
+      --modal-backdrop-bg: rgba(15, 23, 42, 0.55);
+      --hero-glow: rgba(2, 132, 199, 0.1);
+      --card-footer-border: rgba(208, 220, 235, 0.95);
+      --article-body: #334155;
+      --tag-text: #0369a1;
+      --fav: #d97706;
+      --fav-bg: rgba(217, 119, 6, 0.14);
+      --fav-text: #b45309;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -28,11 +80,43 @@
       flex-direction: column;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 0%, var(--hero-glow), transparent 42%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
+      transition:
+        background-color var(--theme-duration) var(--theme-ease),
+        color var(--theme-duration) var(--theme-ease);
     }
+
+    .topbar,
+    .site-footer,
+    .domain-card,
+    .mission-block,
+    .stat-card,
+    details.health,
+    .health-item,
+    .controls,
+    article,
+    .empty,
+    .modal,
+    .drawer,
+    .toast,
+    .status-pill,
+    .region-pill,
+    .tag,
+    button,
+    input,
+    select,
+    textarea {
+      transition:
+        background-color var(--theme-duration) var(--theme-ease),
+        border-color var(--theme-duration) var(--theme-ease),
+        color var(--theme-duration) var(--theme-ease),
+        transform 0.18s var(--theme-ease),
+        opacity 0.2s ease;
+    }
+
     h1, h2, h3, .brand strong, .drawer-head strong, .modal-head strong {
       font-family: "Space Grotesk", system-ui, sans-serif;
       letter-spacing: -0.025em;
@@ -46,7 +130,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(10px);
-      background: rgba(7, 13, 25, 0.86);
+      background: var(--topbar-bg);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
@@ -81,15 +165,55 @@
       cursor: pointer;
       font-family: inherit;
       font-size: 0.9rem;
-      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
     }
     button:hover { border-color: var(--accent); transform: translateY(-1px); }
     .btn-primary {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--btn-primary-text);
       font-weight: 600;
     }
+
+    /* Tema geçiş butonu: Açık temada güneş, koyu temada hilal */
+    .theme-toggle {
+      position: relative;
+      width: 42px;
+      height: 40px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .theme-icon {
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      transition:
+        transform 0.45s var(--theme-ease),
+        opacity 0.28s ease,
+        color var(--theme-duration) var(--theme-ease);
+    }
+    [data-theme="light"] .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+      color: #d97706;
+    }
+    [data-theme="light"] .icon-moon {
+      opacity: 0;
+      transform: rotate(75deg) scale(0.5);
+      color: var(--text);
+    }
+    [data-theme="dark"] .icon-sun {
+      opacity: 0;
+      transform: rotate(-75deg) scale(0.5);
+      color: #fbbf24;
+    }
+    [data-theme="dark"] .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+      color: #e2e8f0;
+    }
+
     .hamburger {
       width: 42px;
       height: 40px;
@@ -103,7 +227,7 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.65);
+      background: var(--backdrop-bg);
       z-index: 60;
       opacity: 0;
       pointer-events: none;
@@ -123,7 +247,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      transition: right 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: right 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--theme-duration) var(--theme-ease), border-color var(--theme-duration) var(--theme-ease);
     }
     .drawer.open { right: 0; }
     .drawer-head, .modal-head {
@@ -193,10 +317,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .domain-card:hover {
-      border-color: rgba(56, 189, 248, 0.5);
+      border-color: var(--accent-hover);
       transform: translateY(-2px);
     }
     .domain-card img {
@@ -229,7 +352,7 @@
     .site-footer {
       margin-top: 3.5rem;
       border-top: 1px solid var(--border);
-      background: rgba(12, 21, 38, 0.65);
+      background: var(--footer-bg);
     }
     .site-footer-inner {
       max-width: 1060px;
@@ -308,6 +431,9 @@
     .badge-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
     .badge-empty, .badge-disabled { background: rgba(234, 179, 8, 0.14); color: #fde047; }
     .badge-error { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    [data-theme="light"] .badge-ok { background: rgba(22, 163, 74, 0.14); color: #15803d; }
+    [data-theme="light"] .badge-empty, [data-theme="light"] .badge-disabled { background: rgba(202, 138, 4, 0.14); color: #a16207; }
+    [data-theme="light"] .badge-error { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
 
     .controls {
       background: var(--panel-2);
@@ -338,13 +464,12 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.2rem 1.3rem;
-      transition: border-color 0.18s ease;
     }
-    article:hover { border-color: rgba(56, 189, 248, 0.35); }
+    article:hover { border-color: var(--accent-hover); }
     .card-top { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start; }
     .meta { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted); }
     .meta-sep { opacity: 0.5; }
-    .tag { background: var(--accent-soft); color: #7dd3fc; padding: 0.14rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.72rem; }
+    .tag { background: var(--accent-soft); color: var(--tag-text); padding: 0.14rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.72rem; }
     .region-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
     article h2 {
       margin: 0.6rem 0 0.45rem;
@@ -355,19 +480,19 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    article p { margin: 0 0 0.95rem; color: #cbd5e1; max-width: 72ch; }
+    article p { margin: 0 0 0.95rem; color: var(--article-body); max-width: 72ch; }
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
       flex-wrap: wrap;
-      border-top: 1px solid rgba(35, 53, 84, 0.7);
+      border-top: 1px solid var(--card-footer-border);
       padding-top: 0.75rem;
       font-size: 0.88rem;
     }
     .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.8rem; }
-    .btn-sm.saved { border-color: var(--fav); color: #fcd34d; background: rgba(245, 158, 11, 0.14); }
+    .btn-sm.saved { border-color: var(--fav); color: var(--fav-text); background: var(--fav-bg); }
     a { color: var(--accent); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
 
@@ -375,7 +500,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.75);
+      background: var(--modal-backdrop-bg);
       z-index: 80;
       display: none;
       place-items: center;
@@ -411,10 +536,17 @@
       font-size: 0.88rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
       z-index: 90;
     }
     .toast.show { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -425,6 +557,17 @@
         <strong>FavKarman</strong>
       </div>
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Koyu temaya geç" title="Temayı değiştir">
+          <!-- Güneş İkonu (Açık Tema) -->
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Hilal İkonu (Koyu Tema) -->
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
         <button type="button" class="btn-primary" onclick="switchView('bulletin')">Bülten</button>
         <button type="button" class="hamburger" id="menu-open" aria-label="Menüyü aç">☰</button>
       </div>
@@ -444,7 +587,7 @@
       <button type="button" id="drawer-report-btn">Hata / Düzeltme Bildir</button>
     </div>
     <div class="drawer-note">
-      Bölge kodları <strong>TR</strong> ve <strong>INT</strong> olarak korunur. Kaydedilenler tarayıcınızda saklanır.
+      Bölge kodları <strong>TR</strong> ve <strong>INT</strong> olarak korunur. Kaydedilenler ve tema tercihiniz tarayıcınızda saklanır.
     </div>
   </aside>
 
@@ -597,6 +740,7 @@
   <script>
     const GITHUB_ISSUES_URL = "https://github.com/favy06/aero-brief/issues/new";
     const CONTACT_EMAIL = "iletisim@ornek-alan-adi.com"; // Kendi adresinle değiştir
+    const THEME_STORAGE_KEY = "favkarman_theme";
 
     let items = [];
     let counts = {};
@@ -609,6 +753,27 @@
 
     const HEALTH_LABELS = { empty: "Boş", disabled: "Kapalı", error: "Hata" };
     const escapeHtml = (v = "") => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    function getCurrentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    }
+
+    function syncThemeButton(theme) {
+      const btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      const nextLabel = theme === "light" ? "Koyu temaya geç" : "Açık temaya geç";
+      btn.setAttribute("aria-label", nextLabel);
+      btn.setAttribute("title", nextLabel);
+    }
+
+    function setTheme(theme, persist = true) {
+      const valid = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", valid);
+      syncThemeButton(valid);
+      if (persist) {
+        try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch {}
+      }
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -817,6 +982,13 @@
       return `Tür: ${type}\nBağlantı: ${url || "-"}\nAçıklama: ${msg || "-"}`;
     }
 
+    syncThemeButton(getCurrentTheme());
+    document.getElementById("theme-toggle").onclick = () => {
+      const next = getCurrentTheme() === "dark" ? "light" : "dark";
+      setTheme(next, true);
+      showToast(next === "light" ? "Açık tema aktif" : "Koyu tema aktif");
+    };
+
     document.getElementById("menu-open").onclick = openDrawer;
     document.getElementById("menu-close").onclick = closeDrawer;
     document.getElementById("drawer-backdrop").onclick = closeDrawer;
@@ -852,20 +1024,26 @@
     fetch(`./docs/news.json?v=${Date.now()}`, { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(d => {
-        items = Array.isArray(d.items) ? d.items : [];
-        counts = d.counts && typeof d.counts === "object" ? d.counts : {};
-        sourcesHealth = Array.isArray(d.sources_health) ? d.sources_health : [];
-        if (d.updated_at) {
-          const dt = new Date(d.updated_at);
-          document.getElementById("updated").textContent = "Güncel: " + dt.toLocaleString("tr-TR", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) + " TSİ";
-        }
+        items = Array.isArray(d) ? d : (Array.isArray(d.items) ? d.items : []);
+        counts = (d && typeof d.counts === "object" && d.counts !== null) ? d.counts : {};
+        sourcesHealth = Array.isArray(d.sourcesHealth) ? d.sourcesHealth : (Array.isArray(d.health) ? d.health : []);
+
+        const updatedEl = document.getElementById("updated");
+        const rawUpdated = d && (d.updatedAt || d.updated || d.generatedAt);
+        updatedEl.textContent = rawUpdated ? `Güncellendi: ${formatDate(rawUpdated)}` : "Akış güncel";
+
+        populateDropdowns();
         renderStats();
         renderHealth();
-        populateDropdowns();
         render();
+        if (document.getElementById("view-saved").classList.contains("active")) renderSaved();
       })
-      .catch(() => {
-        document.getElementById("updated").textContent = "Veri yüklenemedi";
+      .catch(err => {
+        console.error("news.json yüklenemedi:", err);
+        document.getElementById("updated").textContent = "Veri alınamadı";
+        document.getElementById("health-summary").textContent = "Kaynak durumu okunamadı";
+        document.getElementById("list").innerHTML = `<div class="empty">Haber akışı yüklenirken bir hata oluştu (${escapeHtml(err.message)}).</div>`;
+        renderStats();
       });
   </script>
 </body>
