@@ -1,9 +1,9 @@
 {
   "brand": "FavKarman",
-  "updated_at": "2027-01-01T12:24:37.267729+00:00",
+  "updated_at": "2027-01-01T15:11:08.458870+00:00",
   "counts": {
     "Havacılık": 18,
-    "Uzay": 5
+    "Uzay": 11
   },
   "sources_health": [
     {
@@ -79,9 +79,9 @@
     {
       "id": "nasa-news",
       "name": "NASA Haberler",
-      "status": "error",
-      "count": 0,
-      "reason": "HTTP / Bağlantı hatası"
+      "status": "ok",
+      "count": 6,
+      "reason": ""
     },
     {
       "id": "esa-haberler",
@@ -97,22 +97,55 @@
       "source": "Simple Flying",
       "category": "Havacılık",
       "region": "INT",
-      "title": "Back After 3 Years: British Airways' 14-Hour Nonstop Heathrow Route Returns In Under 90 Days",
-      "summary": "The carrier last flew nonstop to this major nation in October 2023...",
-      "url": "https://simpleflying.com/back-after-3-years-british-airways-14-hour-nonstop-heathrow-route-returns-in-under-90-days/",
-      "published": "2027-01-01T12:00:21+00:00",
-      "translated": false
+      "title": "Boeing 787 Dreamliner Neden Washington'da Değil Kuzey Charleston'da İnşa Edildi?",
+      "summary": "Boeing, 787 üretimini tamamen Güney Carolina'ya taşımaya karar verdi ama bu karar nereden geldi?",
+      "url": "https://simpleflying.com/why-boeing-787-dreamliner-built-north-charleston-not-washington/",
+      "published": "2027-01-01T15:00:21+00:00",
+      "translated": true
     },
     {
       "id": "simple-flying",
       "source": "Simple Flying",
       "category": "Havacılık",
       "region": "INT",
-      "title": "The Year Air Canada Started As Trans-Canada Air Lines Flying Just 2 Lockheed Electras",
-      "summary": "This is the origin story of Canada's largest airline.",
+      "title": "American Airlines 737, Pilotların Yüksek İtkide Sıkışan Motoru Kapatması Nedeniyle Acil Durum İlan Edildi",
+      "summary": "American Airlines'a ait bir Boeing 737-800 uçağı, mürettebatının acil durum ilan etmesinden sonra 11 Aralık gecesi Dallas/Fort Worth International'a geri döndü ve motorlarından birinin yüksek itme gücünde sıkışıp kaldığını ve itme koluna yanıt vermediğini bildirdi.",
+      "url": "https://simpleflying.com/video/american-airlines-737-declares-emergency-as-pilots-shut-down-engine-stuck-at-high-thrust/",
+      "published": "2027-01-01T13:28:21+00:00",
+      "translated": true
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Transatlantik Rotalarda Boeing 757'nin Yerini Alacak En Üstün Uçak",
+      "summary": "Boeing 757 tarihe karışırken, transatlantik tahtını ele geçirmek için yeni bir yarışmacı ortaya çıkıyor. Mirasa sadık kalacak mı?",
+      "url": "https://simpleflying.com/most-superior-aircraft-replace-boeing-757-transatlantic/",
+      "published": "2027-01-01T13:07:49+00:00",
+      "translated": true
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "3 Yıl Sonra Geri Dönüyor: British Airways'in 14 Saat Kesintisiz Heathrow Rotası 90 Günden Kısa Sürede Geri Dönüyor",
+      "summary": "Taşıyıcı en son Ekim 2023'te bu büyük ülkeye kesintisiz uçtu...",
+      "url": "https://simpleflying.com/back-after-3-years-british-airways-14-hour-nonstop-heathrow-route-returns-in-under-90-days/",
+      "published": "2027-01-01T12:00:21+00:00",
+      "translated": true
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Air Canada'nın Trans-Kanada Hava Yollarının Sadece 2 Lockheed Electrayla Uçmasıyla Başladığı Yıl",
+      "summary": "Bu Kanada'nın en büyük havayolu şirketinin başlangıç ​​hikayesidir.",
       "url": "https://simpleflying.com/year-air-canada-started-trans-canada-air-lines-flying-just-2-lockheed-electras/",
       "published": "2027-01-01T12:00:21+00:00",
-      "translated": false
+      "translated": true
     },
     {
       "id": "simple-flying",
@@ -137,36 +170,36 @@
       "translated": true
     },
     {
-      "id": "simple-flying",
-      "source": "Simple Flying",
-      "category": "Havacılık",
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
       "region": "INT",
-      "title": "Havayollarına Her Yıl Uçak Başına 450.000 Dolar Tasarruf Sağlayan Rolls-Royce Motor Düzeltmesi",
-      "summary": "Rolls-Royce motorları son yıllarda sorunlardan ve tartışmalardan payına düşeni aldı. Artık üretici müşterilerin güvenini yeniden kazandı.",
-      "url": "https://simpleflying.com/rolls-royce-engine-fix-saves-airlines-year/",
-      "published": "2027-01-01T03:00:31+00:00",
+      "title": "APOD – 1 Ocak 2027: Güney Yaz Gökyüzü Atlası",
+      "summary": "APOD Bilimi APOD APOD – 2027 1 Ocak: Bir… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "published": "2027-01-01T05:05:00+00:00",
       "translated": true
     },
     {
-      "id": "simple-flying",
-      "source": "Simple Flying",
-      "category": "Havacılık",
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
       "region": "INT",
-      "title": "Rapora göre Airbus, Yılın Son 3 Ayında Jetlerin Yaklaşık %40'ını Teslimatı Durdurmak İstiyor",
-      "summary": "Airbus, bir başka kış mücadelesinin ardından 2027 ve sonrasına yönelik stratejisini yeniden düşünüyor.",
-      "url": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/",
-      "published": "2027-01-01T02:05:20+00:00",
+      "title": "2027 ve Hala Sayılıyor",
+      "summary": "Kasırgalar, kayalar, çökeltiler ve kar yeni yılı müjdeliyor ve bu da kendine ait birkaç kilometre taşı rakamını beraberinde getiriyor.",
+      "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
+      "published": "2027-01-01T05:00:00+00:00",
       "translated": true
     },
     {
-      "id": "simple-flying",
-      "source": "Simple Flying",
-      "category": "Havacılık",
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
       "region": "INT",
-      "title": "Aynı Emirates Airbus A380 Business Class Koltuğunun Fiyatı Neden Rezervasyon Yaptığınıza Bağlı Olarak 2.500 Dolar Veya 10.000 Dolar Olabilir?",
-      "summary": "Cevap büyük ölçüde havayolunun kullandığı fiyatlandırma stratejisine bağlı.",
-      "url": "https://simpleflying.com/why-same-emirates-airbus-a380-business-class-seat-cost-2500-10000-depending-book/",
-      "published": "2027-01-01T02:00:20+00:00",
+      "title": "NASA, Başkan Trump'ın İki Partili 2026 Yetkilendirme Yasasını İmzalamasını Alkışladı",
+      "summary": "30 Aralık'ta Başkan Donald J. Trump, iki partili 2026 NASA Yetkilendirme Yasasını imzalayarak yasaya yön verdi ve ajans için 2027 mali yılı için finansman seviyelerine yetki verdi.",
+      "url": "https://www.nasa.gov/news-release/nasa/",
+      "published": "2027-01-01T03:02:03+00:00",
       "translated": true
     },
     {
@@ -192,6 +225,17 @@
       "translated": true
     },
     {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "Naber: NASA'dan Ocak 2027 Gökyüzü İzleme İpuçları",
+      "summary": "Süper Ay, Meteor Yağmuru ve Kuyruklu Yıldız Hilal evresindeki Venüs'ü bulun, Quadrantid meteor yağmurunu yakalayın ve yılın en yakın dolunayındaki iki krateri keşfedin. Daha sonra Encke kuyruklu yıldızını arayın!",
+      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+      "published": "2026-12-31T17:00:05+00:00",
+      "translated": true
+    },
+    {
       "id": "aerotime",
       "source": "AeroTime",
       "category": "Havacılık",
@@ -211,6 +255,17 @@
       "summary": "ABD Başkanı Donald Trump, bu sorunu çözmek amacıyla yeni havacılık güvenliği mevzuatını yasalaştırdı… ABD Başkanı görevi, DCA hava trajedisinin AeroTime'da ilk kez ortaya çıkmasından yaklaşık iki yıl sonra ROTOR Yasasını yasalaştırdı.",
       "url": "https://www.aerotime.aero/articles/us-president-donald-trump-signs-rotor-act-dca-midair-tragedy",
       "published": "2026-12-31T16:23:20+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "Artemis III SLS Kısa Yığını Çıkıyor",
+      "summary": "NASA'nın Artemis III SLS (Uzay Fırlatma Sistemi) roketi, 28 Aralık 2026 tarihli bu fotoğrafta, NASA'nın Florida'daki Kennedy Uzay Merkezi'ndeki Kompleks 39B'yi Fırlatmak için Araç Montaj Binasından çıkarken kısa yığın konfigürasyonunda görülüyor.",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "published": "2026-12-31T15:38:20+00:00",
       "translated": true
     },
     {
@@ -244,6 +299,17 @@
       "summary": "Türk Hava Yolları, Airbus ile sipariş defterini A350-1000 geniş gövde sayısını artırırken aynı zamanda azaltıyor... Türk Hava Yolları'nın Airbus siparişini yeniden şekillendirdiği, 25 adet A350-900'ü A350-1000'e çevirdiği yazısı ilk olarak AeroTime'da ortaya çıktı.",
       "url": "https://www.aerotime.aero/articles/turkish-airlines-reshapes-airbus-order-switches-25-a350-900s-to-a350-1000s",
       "published": "2026-12-31T13:22:48+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "APOD: 31 Aralık 2026 – Lansmanlarla Geçen Bir Yıl",
+      "summary": "APOD Bilimi APOD APOD: 2026 31 Aralık – A… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
+      "published": "2026-12-31T05:05:00+00:00",
       "translated": true
     },
     {
