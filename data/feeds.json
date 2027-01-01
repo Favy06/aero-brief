@@ -6,7 +6,7 @@
     "region": "TR",
     "tier": "resmi",
     "enabled": true,
-    "max_items": 8,
+    "max_items": 6,
     "url": "https://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
@@ -17,21 +17,9 @@
     "tier": "resmi",
     "type": "html",
     "link_prefix": "/tr-tr/basin-odasi/",
-    "enabled": true,
+    "enabled": false,
     "max_items": 5,
     "url": "https://www.turkishairlines.com/tr-tr/basin-odasi/haberler-ve-basin-bultenleri/"
-  },
-  {
-    "id": "pegasus-basin",
-    "name": "Pegasus",
-    "category": "Havacılık",
-    "region": "TR",
-    "tier": "resmi",
-    "type": "html",
-    "link_prefix": "/basin-odasi/",
-    "enabled": true,
-    "max_items": 5,
-    "url": "https://www.flypgs.com/basin-odasi/bultenler"
   },
   {
     "id": "simple-flying",
@@ -40,7 +28,7 @@
     "region": "INT",
     "tier": "sektor",
     "enabled": true,
-    "max_items": 5,
+    "max_items": 7,
     "url": "https://simpleflying.com/feed/"
   },
   {
@@ -79,8 +67,8 @@
     "category": "Havacılık",
     "region": "INT",
     "tier": "resmi",
-    "enabled": false,
-    "max_items": 6,
+    "enabled": true,
+    "max_items": 3,
     "url": "https://www.easa.europa.eu/en/newsroom-and-events/news.rss"
   },
   {
@@ -89,7 +77,7 @@
     "category": "Havacılık",
     "region": "INT",
     "tier": "resmi",
-    "enabled": false,
+    "enabled": true,
     "max_items": 4,
     "url": "https://www.faa.gov/news/feed/"
   },
@@ -102,7 +90,7 @@
     "type": "html",
     "link_prefix": "/tr/haberler/",
     "enabled": true,
-    "max_items": 6,
+    "max_items": 5,
     "url": "https://tua.gov.tr/tr/haberler"
   },
   {
@@ -112,7 +100,7 @@
     "region": "TR",
     "tier": "resmi",
     "enabled": true,
-    "max_items": 6,
+    "max_items": 4,
     "url": "https://www.tubitak.gov.tr/haberler/rss.xml"
   },
   {
@@ -132,7 +120,7 @@
     "region": "INT",
     "tier": "resmi",
     "enabled": true,
-    "max_items": 6,
+    "max_items": 5,
     "url": "https://www.esa.int/rssfeed/TopNews"
   }
 ]
