@@ -94,6 +94,9 @@
     .domain-card,
     .mission-block,
     .stat-card,
+    .pulse-card,
+    .digest-panel,
+    .source-strip,
     details.health,
     .health-item,
     .controls,
@@ -121,7 +124,7 @@
       font-family: "Space Grotesk", system-ui, sans-serif;
       letter-spacing: -0.025em;
     }
-    .tag, .region-pill, .badge, .status-pill, .stat-card strong, .brand-eyebrow, .fk-badge, .fk-reason {
+    .tag, .region-pill, .badge, .status-pill, .stat-card strong, .pulse-card strong, .brand-eyebrow, .fk-badge, .fk-reason, .source-pill {
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
     }
@@ -142,18 +145,8 @@
       align-items: center;
       gap: 1rem;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    .brand-eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-    }
+    .brand { display: flex; flex-direction: column; cursor: pointer; }
+    .brand-eyebrow { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
     .brand strong { font-size: 1.28rem; }
     .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
     button {
@@ -174,110 +167,65 @@
       font-weight: 600;
     }
 
-    .theme-toggle {
-      position: relative;
-      width: 42px;
-      height: 40px;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-    .theme-icon {
-      position: absolute;
-      width: 19px;
-      height: 19px;
-      transition:
-        transform 0.45s var(--theme-ease),
-        opacity 0.28s ease,
-        color var(--theme-duration) var(--theme-ease);
-    }
+    .theme-toggle { position: relative; width: 42px; height: 40px; padding: 0; display: grid; place-items: center; overflow: hidden; }
+    .theme-icon { position: absolute; width: 19px; height: 19px; transition: transform 0.45s var(--theme-ease), opacity 0.28s ease, color var(--theme-duration) var(--theme-ease); }
     [data-theme="light"] .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); color: #d97706; }
     [data-theme="light"] .icon-moon { opacity: 0; transform: rotate(75deg) scale(0.5); color: var(--text); }
     [data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(-75deg) scale(0.5); color: #fbbf24; }
     [data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); color: #e2e8f0; }
 
-    .hamburger {
-      width: 42px;
-      height: 40px;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-    }
+    .hamburger { width: 42px; height: 40px; padding: 0; display: grid; place-items: center; font-size: 1.2rem; }
 
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop-bg);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
+    .backdrop { position: fixed; inset: 0; background: var(--backdrop-bg); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
     .backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: -360px;
-      width: min(360px, 92vw);
-      height: 100vh;
-      background: var(--panel-2);
-      border-left: 1px solid var(--border);
-      z-index: 70;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      position: fixed; top: 0; right: -360px; width: min(360px, 92vw); height: 100vh;
+      background: var(--panel-2); border-left: 1px solid var(--border); z-index: 70;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
       transition: right 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--theme-duration) var(--theme-ease), border-color var(--theme-duration) var(--theme-ease);
     }
     .drawer.open { right: 0; }
-    .drawer-head, .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
+    .drawer-head, .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
     .drawer-nav { display: grid; gap: 0.5rem; }
     .drawer-nav button { text-align: left; width: 100%; }
-    .drawer-note {
-      margin-top: auto;
-      font-size: 0.82rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 0.75rem;
-    }
+    .drawer-note { margin-top: auto; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.75rem; }
 
-    .container {
-      width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 2.5rem;
-      flex: 1;
-    }
+    .container { width: 100%; max-width: 1060px; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; flex: 1; }
 
-    .view {
-      display: none;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.26s ease, transform 0.26s ease;
-    }
+    .view { display: none; opacity: 0; transform: translateY(12px); transition: opacity 0.26s ease, transform 0.26s ease; }
     .view.active { display: block; }
     .view.visible { opacity: 1; transform: translateY(0); }
 
-    .hero { text-align: center; padding: 1.5rem 0 2.25rem; }
+    .hero { text-align: center; padding: 1.5rem 0 1.75rem; }
     .hero h1 { margin: 0.45rem auto 0.85rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; max-width: 18ch; }
     .hero p { margin: 0 auto 1.65rem; max-width: 64ch; color: var(--muted); font-size: 1.04rem; }
     .hero-cta { display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap; }
 
-    .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 3rem; }
+    .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 1.5rem; }
     .domain-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
     .domain-card:hover { border-color: var(--accent-hover); transform: translateY(-2px); }
     .domain-card img { width: 100%; height: 230px; object-fit: cover; display: block; background: var(--panel-2); }
     .domain-body { padding: 1.25rem; display: grid; gap: 0.6rem; }
     .domain-body h2 { margin: 0; font-size: 1.3rem; }
     .domain-body p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .home-pulse { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.7rem; margin: 0 0 1.5rem; }
+    .pulse-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; text-align: left; display: grid; gap: 0.2rem; }
+    .pulse-card span { font-size: 0.78rem; color: var(--muted); }
+    .pulse-card strong { font-size: 1.35rem; }
+
+    .home-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin: 0 0 1.5rem; }
+    .digest-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; display: grid; gap: 0.85rem; }
+    .digest-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--card-footer-border); padding-bottom: 0.65rem; }
+    .digest-head h2 { margin: 0; font-size: 1.12rem; }
+    .digest-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+    .digest-item { display: grid; gap: 0.22rem; }
+    .digest-item a { font-size: 0.96rem; line-height: 1.35; }
+    .digest-meta { font-size: 0.76rem; color: var(--muted); display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+
+    .source-strip { background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem 1.5rem; margin: 0 0 1.5rem; display: grid; gap: 0.85rem; }
+    .source-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .source-pill { font-size: 0.76rem; padding: 0.28rem 0.65rem; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
 
     .mission-section { display: grid; gap: 1.25rem; margin-top: 1rem; padding-bottom: 1.5rem; }
     .mission-block { background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem 1.5rem; }
@@ -297,30 +245,10 @@
     .stat-card span { display: block; font-size: 0.78rem; color: var(--muted); }
     .stat-card strong { font-size: 1.3rem; }
 
-    .fk-featured {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .fk-feat-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      display: grid;
-      gap: 0.35rem;
-    }
+    .fk-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .fk-feat-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; display: grid; gap: 0.35rem; }
     .fk-feat-card h3 { margin: 0; font-size: 0.98rem; line-height: 1.35; }
-    .fk-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      padding: 0.12rem 0.48rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-    }
+    .fk-badge { display: inline-block; font-size: 0.7rem; padding: 0.12rem 0.48rem; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
     .fk-badge-tr { border-color: rgba(56, 189, 248, 0.4); color: var(--tag-text); }
 
     details.health { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 1rem; }
@@ -355,24 +283,13 @@
     .tag { background: var(--accent-soft); color: var(--tag-text); padding: 0.14rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.72rem; }
     .region-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
     article.news-card h2 {
-      margin: 0.6rem 0 0.45rem;
-      font-size: 1.18rem;
-      line-height: 1.32;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      margin: 0.6rem 0 0.45rem; font-size: 1.18rem; line-height: 1.32;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     article.news-card p { margin: 0 0 0.95rem; color: var(--article-body); max-width: 72ch; }
     .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--card-footer-border);
-      padding-top: 0.75rem;
-      font-size: 0.88rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      border-top: 1px solid var(--card-footer-border); padding-top: 0.75rem; font-size: 0.88rem;
     }
     .card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
     .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.8rem; }
@@ -389,11 +306,7 @@
     .toast.show { opacity: 1; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -471,6 +384,39 @@
           </div>
         </article>
       </div>
+
+      <section class="home-pulse" id="home-pulse" aria-label="Canlı özet"></section>
+
+      <section class="home-split" aria-label="Günün seçkisi">
+        <div class="digest-panel">
+          <div class="digest-head">
+            <h2>Havacılık Seçkisi</h2>
+            <button type="button" class="btn-sm" onclick="openCategory('Havacılık')">Tümü →</button>
+          </div>
+          <ul class="digest-list" id="home-aviation-list"></ul>
+        </div>
+
+        <div class="digest-panel">
+          <div class="digest-head">
+            <h2>Uzay Seçkisi</h2>
+            <button type="button" class="btn-sm" onclick="openCategory('Uzay')">Tümü →</button>
+          </div>
+          <ul class="digest-list" id="home-space-list"></ul>
+        </div>
+      </section>
+
+      <section class="source-strip" aria-label="Kaynak ağı">
+        <div class="digest-head" style="border:0; padding:0;">
+          <div>
+            <h3 style="margin:0; font-size:1.08rem;">Kaynak Ağı ve Şeffaflık</h3>
+            <p style="margin:0.2rem 0 0; color:var(--muted); font-size:0.9rem;">
+              Resmi kurumlar ve doğrulanmış sektör akışları bir arada izlenir; WAF engeline takılan veya kapalı kaynaklar bülteni kilitlemez.
+            </p>
+          </div>
+          <button type="button" class="btn-sm" id="home-copy-brief">Günün brifini kopyala</button>
+        </div>
+        <div class="source-pills" id="home-source-pills"></div>
+      </section>
 
       <div class="mission-section" id="amaclar">
         <div class="mission-block">
@@ -724,6 +670,7 @@
       readUrls.add(url);
       localStorage.setItem(READ_STORAGE_KEY, JSON.stringify([...readUrls].slice(-600)));
       renderStats();
+      renderHomeSections();
       render();
     }
 
@@ -860,6 +807,50 @@
       `).join("");
     }
 
+    function renderHomeSections() {
+      const pulse = document.getElementById("home-pulse");
+      const avList = document.getElementById("home-aviation-list");
+      const spList = document.getElementById("home-space-list");
+      const pills = document.getElementById("home-source-pills");
+      if (!pulse || !avList || !spList || !pills) return;
+
+      const aviationCount = counts["Havacılık"] ?? items.filter(x => x.category === "Havacılık").length;
+      const spaceCount = counts["Uzay"] ?? items.filter(x => x.category === "Uzay").length;
+      const activeSources = sourcesHealth.filter(s => s.status === "ok").length;
+
+      pulse.innerHTML = `
+        <button type="button" class="pulse-card" onclick="switchView('bulletin')"><span>Toplam Kayıt</span><strong>${items.length}</strong></button>
+        <button type="button" class="pulse-card" onclick="openCategory('Havacılık')"><span>Havacılık</span><strong>${aviationCount}</strong></button>
+        <button type="button" class="pulse-card" onclick="openCategory('Uzay')"><span>Uzay</span><strong>${spaceCount}</strong></button>
+        <button type="button" class="pulse-card" onclick="switchView('bulletin')"><span>Aktif Kaynak</span><strong>${activeSources}/${sourcesHealth.length || 0}</strong></button>
+      `;
+
+      const fillDigest = (target, cat) => {
+        const subset = items.filter(x => x.category === cat).slice(0, 4);
+        target.innerHTML = subset.length
+          ? subset.map(x => `
+              <li class="digest-item">
+                <a href="${escapeHtml(x.url || "#")}" target="_blank" rel="noopener noreferrer" onclick="markRead('${escapeHtml(x.url || "")}')">${escapeHtml(x.title || "")}</a>
+                <div class="digest-meta">
+                  <span class="fk-badge ${x.region === "TR" ? "fk-badge-tr" : ""}">${escapeHtml(x.region || "INT")}</span>
+                  <span>${escapeHtml(x.source || "")}</span>
+                </div>
+              </li>
+            `).join("")
+          : '<li class="digest-meta">Bu kategoride henüz kayıt yok.</li>';
+      };
+
+      fillDigest(avList, "Havacılık");
+      fillDigest(spList, "Uzay");
+
+      pills.innerHTML = sourcesHealth.length
+        ? sourcesHealth.map(s => {
+            const statusText = s.status === "ok" ? `${s.count}` : (HEALTH_LABELS[s.status] || s.status);
+            return `<span class="source-pill">${escapeHtml(s.name || s.id)} · ${escapeHtml(statusText)}</span>`;
+          }).join("")
+        : '<span class="source-pill">Kaynak listesi bekleniyor</span>';
+    }
+
     function renderHealth() {
       const summary = document.getElementById("health-summary");
       const list = document.getElementById("health-list");
@@ -981,6 +972,17 @@
     document.getElementById("drawer-report-btn").onclick = () => { closeDrawer(); document.getElementById("report-modal").classList.add("open"); };
     document.getElementById("report-close").onclick = () => document.getElementById("report-modal").classList.remove("open");
 
+    document.getElementById("home-copy-brief").onclick = async () => {
+      if (!items.length) { showToast("Kopyalanacak haber yok"); return; }
+      const md = items.slice(0, 10).map(x => `- **${x.title}** (${x.source}, ${x.category}) — [Kaynak](${x.url})`).join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast("Günün brifi kopyalandı");
+      } catch {
+        showToast("Kopyalama başarısız");
+      }
+    };
+
     document.getElementById("unread-toggle").onclick = () => {
       unreadOnly = !unreadOnly;
       document.getElementById("unread-toggle").setAttribute("aria-pressed", String(unreadOnly));
@@ -991,6 +993,7 @@
       readUrls.clear();
       localStorage.setItem(READ_STORAGE_KEY, "[]");
       renderStats();
+      renderHomeSections();
       render();
       showToast("Okundu işaretleri temizlendi");
     };
@@ -1066,6 +1069,7 @@
         populateDropdowns();
         renderStats();
         renderFeatured();
+        renderHomeSections();
         renderHealth();
         render();
         if (openedFromHash) switchView("bulletin", false);
@@ -1077,6 +1081,7 @@
         document.getElementById("health-summary").textContent = "Kaynak durumu okunamadı";
         document.getElementById("list").innerHTML = `<div class="empty">Haber akışı yüklenirken bir hata oluştu (${escapeHtml(err.message)}).</div>`;
         renderStats();
+        renderHomeSections();
       });
   </script>
 </body>
