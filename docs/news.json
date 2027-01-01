@@ -1,9 +1,9 @@
 {
   "brand": "FavKarman",
-  "updated_at": "2027-01-01T11:43:40.259810+00:00",
+  "updated_at": "2027-01-01T11:56:03.291049+00:00",
   "counts": {
-    "Havacılık": 18,
-    "Uzay": 16
+    "Havacılık": 23,
+    "Uzay": 12
   },
   "sources_health": [
     {
@@ -13,46 +13,16 @@
       "count": 8
     },
     {
-      "id": "nasa-news",
-      "name": "NASA Haberler",
+      "id": "thy-basin",
+      "name": "Türk Hava Yolları",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "id": "pegasus-basin",
+      "name": "Pegasus",
       "status": "ok",
-      "count": 8
-    },
-    {
-      "id": "nasa-aeronautics",
-      "name": "NASA Havacılık",
-      "status": "error",
-      "count": 0
-    },
-    {
-      "id": "esa-haberler",
-      "name": "ESA Haberler",
-      "status": "ok",
-      "count": 8
-    },
-    {
-      "id": "tubitak",
-      "name": "TÜBİTAK",
-      "status": "error",
-      "count": 0
-    },
-    {
-      "id": "icao",
-      "name": "ICAO",
-      "status": "error",
-      "count": 0
-    },
-    {
-      "id": "easa",
-      "name": "EASA",
-      "status": "error",
-      "count": 0
-    },
-    {
-      "id": "tua",
-      "name": "TUA",
-      "status": "error",
-      "count": 0
+      "count": 5
     },
     {
       "id": "simple-flying",
@@ -67,10 +37,52 @@
       "count": 5
     },
     {
+      "id": "nasa-aeronautics",
+      "name": "NASA Havacılık",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "id": "icao",
+      "name": "ICAO",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "id": "easa",
+      "name": "EASA",
+      "status": "disabled",
+      "count": 0
+    },
+    {
       "id": "faa-news",
       "name": "FAA News",
       "status": "disabled",
       "count": 0
+    },
+    {
+      "id": "tua",
+      "name": "TUA",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "id": "tubitak",
+      "name": "TÜBİTAK",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "id": "nasa-news",
+      "name": "NASA Haberler",
+      "status": "ok",
+      "count": 6
+    },
+    {
+      "id": "esa-haberler",
+      "name": "ESA Haberler",
+      "status": "ok",
+      "count": 6
     }
   ],
   "items": [
@@ -273,28 +285,6 @@
       "translated": true
     },
     {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "2027'ye Geri Sayım: Bir",
-      "summary": "Yeni Zelanda'nın Güney Adası üzerindeki uzun merceksi bulut \"1\" şeklini alacak şekilde uzanıyor.",
-      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
-      "published": "2026-12-31T05:00:00+00:00",
-      "translated": true
-    },
-    {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "2026 NASA Mühendislik ve Güvenlik Merkezi Onur Ödülleri",
-      "summary": "NESC Liderlik Ödülü Janelle L. Coutts Kurumlar arası işbirliğini ve karar alma sürecini ilerletmek için kimyasal, malzeme ve termal değerlendirmeleri yönlendiren olağanüstü teknik liderliğin takdiri olarak. Susana P.",
-      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
-      "published": "2026-12-30T20:20:27+00:00",
-      "translated": true
-    },
-    {
       "id": "esa-haberler",
       "source": "ESA Haberler",
       "category": "Uzay",
@@ -350,17 +340,6 @@
       "translated": true
     },
     {
-      "id": "esa-haberler",
-      "source": "ESA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "Hera asteroit görevi kayalara karşı: sırada ne var?",
-      "summary": "Avrupa Uzay Ajansı'nın gezegen savunmasına yönelik Hera misyonu, bu sonbaharda hedef ikili asteroit sistemine yaklaşırken, aygıtları bir çift asteroitten daha fazlasını tespit ediyordu.",
-      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
-      "published": "2026-12-21T13:58:23+00:00",
-      "translated": true
-    },
-    {
       "id": "shgm",
       "source": "SHGM",
       "category": "Havacılık",
@@ -369,17 +348,6 @@
       "summary": "SHGM kaynağından havacılık gelişmesi: Türkiye’nin Sivil Havacılık Emniyet Gözetiminde Önemli Başarı.",
       "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7726-turkiye-nin-sivil-havacilik-emniyet-gozetiminde-onemli-basari",
       "published": "2026-12-19T09:41:05+00:00",
-      "translated": true
-    },
-    {
-      "id": "esa-haberler",
-      "source": "ESA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "Kanıtlar birikiyor: Webb, oluşan ilk yıldızlardan bazılarını ayrıntılarıyla anlatıyor",
-      "summary": "Gökbilimciler uzun süredir, hidrojen ve helyumdan oluşan geniş, 'artık' ilkel gaz bulutlarının Büyük Patlama'dan sonra yüz milyonlarca yıl boyunca rahatsız edilmeden asılı kaldıklarını teorileştiriyorlardı. Ancak daha sonra bu bulutlar çökerek kendi yıldızlarını oluşturdular.",
-      "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
-      "published": "2026-12-18T13:00:00+00:00",
       "translated": true
     },
     {
@@ -446,6 +414,61 @@
       "summary": "Haberleşme, Seyrüsefer Ve Gözetim Sistemleri Mânia Kriterleri Hakkında Yönetmelik (SHY-CNS/MÂNİA) yayımlanmıştır. https://www.resmigazete.gov.tr/eskiler/2026/11/20261105-1.htm Kamuoyuna saygıyla duyurulur.",
       "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7700-shy-cns-mani-a-yonetmeligi-yayimlanmistir",
       "published": "2026-11-11T11:19:38+00:00",
+      "translated": true
+    },
+    {
+      "id": "pegasus-basin",
+      "source": "Pegasus",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "RAKAMLAR İLE PEGASUS",
+      "summary": "Pegasus resmi basın/haber duyurusu: RAKAMLAR İLE PEGASUS.",
+      "url": "https://www.flypgs.com/basin-odasi/rakamlar-ile-pegasus",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "pegasus-basin",
+      "source": "Pegasus",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "REKLAM, HİZMET ALIMI VE SPONSORLUKLAR",
+      "summary": "Pegasus resmi basın/haber duyurusu: REKLAM, HİZMET ALIMI VE SPONSORLUKLAR.",
+      "url": "https://www.flypgs.com/basin-odasi/reklam-hizmet-alimi-ve-sponsorluklar",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "pegasus-basin",
+      "source": "Pegasus",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "Pegasus’tan Hitit iş birliğiyle havacılıkta yeni nesil satış teknolojilerine geçiş",
+      "summary": "Pegasus resmi basın/haber duyurusu: Pegasus’tan Hitit iş birliğiyle havacılıkta yeni nesil satış teknolojilerine geçiş.",
+      "url": "https://www.flypgs.com/basin-odasi/bultenler/pegasustan-hitit-is-birligiyle-havacilikta-yeni-nesil-satis-teknolojilerine-gecis",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "pegasus-basin",
+      "source": "Pegasus",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "Pegasus ve UC Berkeley, yapay zekayla seyahatin geleceğini tasarlıyor",
+      "summary": "Pegasus resmi basın/haber duyurusu: Pegasus ve UC Berkeley, yapay zekayla seyahatin geleceğini tasarlıyor.",
+      "url": "https://www.flypgs.com/basin-odasi/bultenler/pegasus-ve-uc-berkeley-yapay-zekayla-seyahatin-gelecegini-tasarliyor",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "pegasus-basin",
+      "source": "Pegasus",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "Mehmet T. Nane, ICAO Küresel Elçisi olarak görevlendirildi",
+      "summary": "Pegasus resmi basın/haber duyurusu: Mehmet T. Nane, ICAO Küresel Elçisi olarak görevlendirildi.",
+      "url": "https://www.flypgs.com/basin-odasi/bultenler/mehmet-t-nane-icao-kuresel-elcisi-olarak-gorevlendirildi",
+      "published": "",
       "translated": true
     }
   ]
