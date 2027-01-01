@@ -121,7 +121,7 @@
       font-family: "Space Grotesk", system-ui, sans-serif;
       letter-spacing: -0.025em;
     }
-    .tag, .region-pill, .badge, .status-pill, .stat-card strong, .brand-eyebrow {
+    .tag, .region-pill, .badge, .status-pill, .stat-card strong, .brand-eyebrow, .fk-badge, .fk-reason {
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
     }
@@ -174,7 +174,6 @@
       font-weight: 600;
     }
 
-    /* Tema geçiş butonu: Açık temada güneş, koyu temada hilal */
     .theme-toggle {
       position: relative;
       width: 42px;
@@ -193,26 +192,10 @@
         opacity 0.28s ease,
         color var(--theme-duration) var(--theme-ease);
     }
-    [data-theme="light"] .icon-sun {
-      opacity: 1;
-      transform: rotate(0deg) scale(1);
-      color: #d97706;
-    }
-    [data-theme="light"] .icon-moon {
-      opacity: 0;
-      transform: rotate(75deg) scale(0.5);
-      color: var(--text);
-    }
-    [data-theme="dark"] .icon-sun {
-      opacity: 0;
-      transform: rotate(-75deg) scale(0.5);
-      color: #fbbf24;
-    }
-    [data-theme="dark"] .icon-moon {
-      opacity: 1;
-      transform: rotate(0deg) scale(1);
-      color: #e2e8f0;
-    }
+    [data-theme="light"] .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); color: #d97706; }
+    [data-theme="light"] .icon-moon { opacity: 0; transform: rotate(75deg) scale(0.5); color: var(--text); }
+    [data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(-75deg) scale(0.5); color: #fbbf24; }
+    [data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); color: #e2e8f0; }
 
     .hamburger {
       width: 42px;
@@ -223,7 +206,6 @@
       font-size: 1.2rem;
     }
 
-    /* Sağdan açılan menü */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -275,7 +257,6 @@
       flex: 1;
     }
 
-    /* Yumuşak görünüm geçişleri */
     .view {
       display: none;
       opacity: 0;
@@ -285,148 +266,69 @@
     .view.active { display: block; }
     .view.visible { opacity: 1; transform: translateY(0); }
 
-    /* Ana sayfa */
-    .hero {
-      text-align: center;
-      padding: 1.5rem 0 2.25rem;
-    }
-    .hero h1 {
-      margin: 0.45rem auto 0.85rem;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.12;
-      max-width: 18ch;
-    }
-    .hero p {
-      margin: 0 auto 1.65rem;
-      max-width: 64ch;
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
+    .hero { text-align: center; padding: 1.5rem 0 2.25rem; }
+    .hero h1 { margin: 0.45rem auto 0.85rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; max-width: 18ch; }
+    .hero p { margin: 0 auto 1.65rem; max-width: 64ch; color: var(--muted); font-size: 1.04rem; }
     .hero-cta { display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap; }
 
-    .domain-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-      margin: 1.5rem 0 3rem;
-    }
-    .domain-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .domain-card:hover {
-      border-color: var(--accent-hover);
-      transform: translateY(-2px);
-    }
-    .domain-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: var(--panel-2);
-    }
+    .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 3rem; }
+    .domain-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .domain-card:hover { border-color: var(--accent-hover); transform: translateY(-2px); }
+    .domain-card img { width: 100%; height: 230px; object-fit: cover; display: block; background: var(--panel-2); }
     .domain-body { padding: 1.25rem; display: grid; gap: 0.6rem; }
     .domain-body h2 { margin: 0; font-size: 1.3rem; }
     .domain-body p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
-    .mission-section {
-      display: grid;
-      gap: 1.25rem;
-      margin-top: 1rem;
-      padding-bottom: 1.5rem;
-    }
-    .mission-block {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.45rem 1.5rem;
-    }
+    .mission-section { display: grid; gap: 1.25rem; margin-top: 1rem; padding-bottom: 1.5rem; }
+    .mission-block { background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem 1.5rem; }
     .mission-block h3 { margin: 0 0 0.45rem; font-size: 1.15rem; color: var(--accent); }
     .mission-block p { margin: 0; color: var(--muted); max-width: 72ch; }
 
-    /* Altbilgi */
-    .site-footer {
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--border);
-      background: var(--footer-bg);
-    }
-    .site-footer-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    .site-footer { margin-top: 3.5rem; border-top: 1px solid var(--border); background: var(--footer-bg); }
+    .site-footer-inner { max-width: 1060px; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; }
     .footer-copy strong { color: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; }
     .footer-copy p { margin: 0.25rem 0 0; font-size: 0.83rem; }
     .footer-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-    /* Bülten */
-    .bulletin-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-    .status-pill {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.35rem 0.85rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.65rem;
-      margin-bottom: 0.9rem;
-    }
-    .stat-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem 0.95rem;
-    }
+    .bulletin-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .status-pill { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.78rem; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.65rem; margin-bottom: 0.9rem; }
+    .stat-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 0.95rem; }
     .stat-card span { display: block; font-size: 0.78rem; color: var(--muted); }
     .stat-card strong { font-size: 1.3rem; }
 
-    details.health {
+    .fk-featured {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .fk-feat-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.7rem 1rem;
-      margin-bottom: 1rem;
-    }
-    details.health summary { cursor: pointer; font-weight: 600; }
-    .health-list {
+      padding: 0.85rem 1rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.55rem;
-      margin-top: 0.75rem;
+      gap: 0.35rem;
     }
-    .health-item {
-      background: var(--panel);
+    .fk-feat-card h3 { margin: 0; font-size: 0.98rem; line-height: 1.35; }
+    .fk-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
+      background: var(--panel);
+      color: var(--muted);
     }
+    .fk-badge-tr { border-color: rgba(56, 189, 248, 0.4); color: var(--tag-text); }
+
+    details.health { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1rem; margin-bottom: 1rem; }
+    details.health summary { cursor: pointer; font-weight: 600; }
+    .health-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem; margin-top: 0.75rem; }
+    .health-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.88rem; }
+    .health-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.18rem; }
+    .fk-reason { font-size: 0.68rem; color: var(--muted); }
     .badge { font-size: 0.72rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; white-space: nowrap; }
     .badge-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
     .badge-empty, .badge-disabled { background: rgba(234, 179, 8, 0.14); color: #fde047; }
@@ -435,43 +337,24 @@
     [data-theme="light"] .badge-empty, [data-theme="light"] .badge-disabled { background: rgba(202, 138, 4, 0.14); color: #a16207; }
     [data-theme="light"] .badge-error { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
 
-    .controls {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.85rem;
-      display: grid;
-      gap: 0.7rem;
-      margin-bottom: 1.25rem;
-    }
+    .controls { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 0.85rem; display: grid; gap: 0.7rem; margin-bottom: 1.25rem; }
     .toolbar { display: flex; gap: 0.55rem; flex-wrap: wrap; }
-    input, select, textarea {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
+    input, select, textarea { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.8rem; font-size: 0.92rem; font-family: inherit; }
     input[type="search"] { flex: 1 1 220px; }
-    .filters { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .filters { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .filters-left, .filters-right { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
     button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 
     .grid { display: grid; gap: 1rem; }
-    article {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem 1.3rem;
-    }
-    article:hover { border-color: var(--accent-hover); }
+    article.news-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.3rem; }
+    article.news-card:hover { border-color: var(--accent-hover); }
+    article.news-card.is-read { opacity: 0.65; }
     .card-top { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start; }
     .meta { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; font-size: 0.82rem; color: var(--muted); }
     .meta-sep { opacity: 0.5; }
     .tag { background: var(--accent-soft); color: var(--tag-text); padding: 0.14rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.72rem; }
     .region-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
-    article h2 {
+    article.news-card h2 {
       margin: 0.6rem 0 0.45rem;
       font-size: 1.18rem;
       line-height: 1.32;
@@ -480,7 +363,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    article p { margin: 0 0 0.95rem; color: var(--article-body); max-width: 72ch; }
+    article.news-card p { margin: 0 0 0.95rem; color: var(--article-body); max-width: 72ch; }
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -491,53 +374,18 @@
       padding-top: 0.75rem;
       font-size: 0.88rem;
     }
+    .card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
     .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.8rem; }
     .btn-sm.saved { border-color: var(--fav); color: var(--fav-text); background: var(--fav-bg); }
     a { color: var(--accent); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--modal-backdrop-bg);
-      z-index: 80;
-      display: none;
-      place-items: center;
-      padding: 1rem;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: var(--modal-backdrop-bg); z-index: 80; display: none; place-items: center; padding: 1rem; }
     .modal-backdrop.open { display: grid; }
-    .modal {
-      width: min(520px, 100%);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.35rem;
-      display: grid;
-      gap: 0.85rem;
-    }
+    .modal { width: min(520px, 100%); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem; display: grid; gap: 0.85rem; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; }
-    .empty {
-      background: var(--panel-2);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
-      text-align: center;
-      color: var(--muted);
-    }
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: var(--panel);
-      border: 1px solid var(--accent);
-      padding: 0.65rem 1rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 90;
-    }
+    .empty { background: var(--panel-2); border: 1px dashed var(--border); border-radius: 14px; padding: 1.75rem; text-align: center; color: var(--muted); }
+    .toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--panel); border: 1px solid var(--accent); padding: 0.65rem 1rem; border-radius: 10px; font-size: 0.88rem; opacity: 0; pointer-events: none; z-index: 90; }
     .toast.show { opacity: 1; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -558,12 +406,10 @@
       </div>
       <div class="nav-actions">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Koyu temaya geç" title="Temayı değiştir">
-          <!-- Güneş İkonu (Açık Tema) -->
           <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Hilal İkonu (Koyu Tema) -->
           <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -587,7 +433,7 @@
       <button type="button" id="drawer-report-btn">Hata / Düzeltme Bildir</button>
     </div>
     <div class="drawer-note">
-      Bölge kodları <strong>TR</strong> ve <strong>INT</strong> olarak korunur. Kaydedilenler ve tema tercihiniz tarayıcınızda saklanır.
+      Kısayollar: <strong>/</strong> arama, <strong>Esc</strong> kapat. Bölgeler <strong>TR</strong> ve <strong>INT</strong> olarak korunur.
     </div>
   </aside>
 
@@ -653,6 +499,7 @@
       </div>
 
       <section class="stats" id="stats"></section>
+      <section class="fk-featured" id="featured" aria-label="Öne Çıkanlar"></section>
 
       <details class="health">
         <summary id="health-summary">Kaynak durumu yükleniyor...</summary>
@@ -661,15 +508,30 @@
 
       <section class="controls">
         <div class="toolbar">
-          <input id="search" type="search" placeholder="Başlık, özet veya kaynakta ara..." />
+          <input id="search" type="search" placeholder="Başlık, özet veya kaynakta ara... (/)" />
           <select id="region" aria-label="Bölge seç">
             <option value="Tümü">Tüm Bölgeler (TR / INT)</option>
           </select>
           <select id="source-filter" aria-label="Kaynak seç">
             <option value="Tümü">Tüm Kaynaklar</option>
           </select>
+          <select id="range-filter" aria-label="Zaman aralığı">
+            <option value="all">Tüm zamanlar</option>
+            <option value="24h">Son 24 saat</option>
+            <option value="7d">Son 7 gün</option>
+          </select>
+          <select id="sort-filter" aria-label="Sıralama">
+            <option value="date">En yeni</option>
+            <option value="source">Kaynak (A–Z)</option>
+          </select>
         </div>
-        <div class="filters" id="filters"></div>
+        <div class="filters">
+          <div class="filters-left" id="filters"></div>
+          <div class="filters-right">
+            <button type="button" class="btn-sm" id="unread-toggle" aria-pressed="false">Sadece okunmamış</button>
+            <button type="button" class="btn-sm" id="clear-read-btn">Okundu temizle</button>
+          </div>
+        </div>
       </section>
 
       <div class="grid" id="list"></div>
@@ -682,7 +544,10 @@
           <h1 style="margin:0;">Kaydedilenler</h1>
           <p style="margin:0.2rem 0 0; color:var(--muted);">Bu tarayıcıda yer imi olarak sakladığınız haberler.</p>
         </div>
-        <button type="button" onclick="switchView('bulletin')">← Bültene Dön</button>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" id="copy-saved-md">Markdown brif kopyala</button>
+          <button type="button" onclick="switchView('bulletin')">← Bültene Dön</button>
+        </div>
       </div>
       <div class="grid" id="saved-list"></div>
     </section>
@@ -739,8 +604,9 @@
 
   <script>
     const GITHUB_ISSUES_URL = "https://github.com/favy06/aero-brief/issues/new";
-    const CONTACT_EMAIL = "iletisim@ornek-alan-adi.com"; // Kendi adresinle değiştir
+    const CONTACT_EMAIL = "iletisim@ornek-alan-adi.com";
     const THEME_STORAGE_KEY = "favkarman_theme";
+    const READ_STORAGE_KEY = "favkarman_read_v1";
 
     let items = [];
     let counts = {};
@@ -748,8 +614,12 @@
     let selectedCategory = "Tümü";
     let selectedRegion = "Tümü";
     let selectedSource = "Tümü";
+    let selectedRange = "all";
+    let selectedSort = "date";
+    let unreadOnly = false;
     let query = "";
     let savedUrls = new Set(JSON.parse(localStorage.getItem("aero_brief_saved") || "[]"));
+    let readUrls = new Set(JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || "[]"));
 
     const HEALTH_LABELS = { empty: "Boş", disabled: "Kapalı", error: "Hata" };
     const escapeHtml = (v = "") => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -783,12 +653,36 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
-    function switchView(name) {
+    function syncBulletinHash() {
+      const params = new URLSearchParams();
+      if (selectedCategory !== "Tümü") params.set("cat", selectedCategory);
+      if (selectedRegion !== "Tümü") params.set("reg", selectedRegion);
+      if (unreadOnly) params.set("unread", "1");
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? `#bulletin?${qs}` : "#bulletin");
+    }
+
+    function applyHashState() {
+      const h = location.hash || "";
+      if (!h.startsWith("#bulletin")) return false;
+      const qIdx = h.indexOf("?");
+      if (qIdx !== -1) {
+        const sp = new URLSearchParams(h.slice(qIdx + 1));
+        if (sp.get("cat")) selectedCategory = sp.get("cat");
+        if (sp.get("reg")) selectedRegion = sp.get("reg");
+        unreadOnly = sp.get("unread") === "1";
+        document.getElementById("unread-toggle").setAttribute("aria-pressed", String(unreadOnly));
+      }
+      return true;
+    }
+
+    function switchView(name, updateHash = true) {
       const next = document.getElementById(`view-${name}`);
       const current = document.querySelector(".view.active");
       if (!next) return;
 
       if (name === "saved") renderSaved();
+      if (name === "bulletin" && updateHash) syncBulletinHash();
 
       if (current === next) {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -825,6 +719,14 @@
       document.getElementById("drawer-backdrop").classList.remove("open");
     }
 
+    function markRead(url) {
+      if (!url || url === "#") return;
+      readUrls.add(url);
+      localStorage.setItem(READ_STORAGE_KEY, JSON.stringify([...readUrls].slice(-600)));
+      renderStats();
+      render();
+    }
+
     function toggleSave(url) {
       if (!url || url === "#") return;
       if (savedUrls.has(url)) {
@@ -856,9 +758,17 @@
       return `${Math.max(1, Math.ceil(words / 45))} dk`;
     }
 
+    function translationBadge(x) {
+      if (x.region !== "INT") return "";
+      return x.translated
+        ? '<span class="fk-badge fk-badge-tr">Çevrildi</span>'
+        : '<span class="fk-badge">Orijinal</span>';
+    }
+
     function cardTemplate(x) {
       const safeUrl = /^https?:\/\//i.test(x.url || "") ? x.url : "#";
       const isSaved = savedUrls.has(safeUrl);
+      const isRead = readUrls.has(safeUrl);
       const dateStr = formatDate(x.published);
       const metaParts = [
         x.source ? escapeHtml(x.source) : "",
@@ -867,11 +777,13 @@
       ].filter(Boolean);
 
       return `
-        <article>
+        <article class="news-card ${isRead ? "is-read" : ""}">
           <div class="card-top">
             <div class="meta">
               ${x.category ? `<span class="tag">${escapeHtml(x.category)}</span>` : ""}
               ${x.region ? `<span class="region-pill">${escapeHtml(x.region)}</span>` : ""}
+              ${translationBadge(x)}
+              ${isRead ? '<span class="fk-badge">Okundu</span>' : ""}
               ${metaParts.map(part => `<span class="meta-sep">•</span><span>${part}</span>`).join("")}
             </div>
             <button type="button" class="btn-sm bookmark-btn ${isSaved ? "saved" : ""}" data-url="${escapeHtml(safeUrl)}">
@@ -881,8 +793,11 @@
           <h2>${escapeHtml(x.title || "Başlıksız haber")}</h2>
           <p>${escapeHtml(x.summary || "")}</p>
           <div class="card-footer">
-            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
-            <button type="button" class="btn-sm report-item-btn" data-url="${escapeHtml(safeUrl)}">Hata bildir</button>
+            <a class="read-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-url="${escapeHtml(safeUrl)}">Kaynağa git →</a>
+            <div class="card-actions">
+              <button type="button" class="btn-sm copy-link-btn" data-url="${escapeHtml(safeUrl)}">Bağlantıyı kopyala</button>
+              <button type="button" class="btn-sm report-item-btn" data-url="${escapeHtml(safeUrl)}">Hata bildir</button>
+            </div>
           </div>
         </article>
       `;
@@ -891,6 +806,20 @@
     function bindCardActions(root) {
       root.querySelectorAll(".bookmark-btn").forEach(btn =>
         btn.addEventListener("click", () => toggleSave(btn.getAttribute("data-url")))
+      );
+      root.querySelectorAll(".read-link").forEach(link =>
+        link.addEventListener("click", () => markRead(link.getAttribute("data-url")))
+      );
+      root.querySelectorAll(".copy-link-btn").forEach(btn =>
+        btn.addEventListener("click", async () => {
+          const url = btn.getAttribute("data-url");
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast("Bağlantı kopyalandı");
+          } catch {
+            showToast("Kopyalama başarısız");
+          }
+        })
       );
       root.querySelectorAll(".report-item-btn").forEach(btn =>
         btn.addEventListener("click", () => {
@@ -903,12 +832,32 @@
     function renderStats() {
       const aviation = counts["Havacılık"] ?? items.filter(x => x.category === "Havacılık").length;
       const space = counts["Uzay"] ?? items.filter(x => x.category === "Uzay").length;
+      const unreadCount = items.filter(x => !readUrls.has(x.url)).length;
       document.getElementById("stats").innerHTML = `
         <div class="stat-card"><span>Toplam</span><strong>${items.length}</strong></div>
         <div class="stat-card"><span>Havacılık</span><strong>${aviation}</strong></div>
         <div class="stat-card"><span>Uzay</span><strong>${space}</strong></div>
+        <div class="stat-card"><span>Okunmamış</span><strong>${unreadCount}</strong></div>
         <div class="stat-card"><span>Kaydedilenler</span><strong>${savedUrls.size}</strong></div>
       `;
+    }
+
+    function renderFeatured() {
+      const el = document.getElementById("featured");
+      if (!el || !items.length) {
+        if (el) el.innerHTML = "";
+        return;
+      }
+      const trPick = items.find(x => x.region === "TR");
+      const intPick = items.find(x => x.region === "INT");
+      const picks = [trPick, intPick, items[0]].filter(Boolean);
+      const unique = [...new Map(picks.map(x => [x.url, x])).values()].slice(0, 3);
+      el.innerHTML = unique.map(x => `
+        <article class="fk-feat-card">
+          <div><span class="fk-badge ${x.region === "TR" ? "fk-badge-tr" : ""}">${escapeHtml(x.region || "INT")} · ${escapeHtml(x.source || "")}</span></div>
+          <h3><a href="${escapeHtml(x.url || "#")}" target="_blank" rel="noopener noreferrer" onclick="markRead('${escapeHtml(x.url || "")}')">${escapeHtml(x.title || "")}</a></h3>
+        </article>
+      `).join("");
     }
 
     function renderHealth() {
@@ -924,7 +873,16 @@
       list.innerHTML = sourcesHealth.map(s => {
         const st = ["ok","empty","error","disabled"].includes(s.status) ? s.status : "empty";
         const label = st === "ok" ? `${s.count} haber` : HEALTH_LABELS[st];
-        return `<div class="health-item"><span>${escapeHtml(s.name || s.id)}</span><span class="badge badge-${st}">${escapeHtml(label)}</span></div>`;
+        const reasonHtml = s.reason ? `<span class="fk-reason">${escapeHtml(s.reason)}</span>` : "";
+        return `
+          <div class="health-item">
+            <span>${escapeHtml(s.name || s.id)}</span>
+            <div class="health-meta">
+              <span class="badge badge-${st}">${escapeHtml(label)}</span>
+              ${reasonHtml}
+            </div>
+          </div>
+        `;
       }).join("");
     }
 
@@ -932,10 +890,44 @@
       const reg = document.getElementById("region");
       const regions = [...new Set(items.map(x => x.region).filter(Boolean))].sort();
       reg.innerHTML = '<option value="Tümü">Tüm Bölgeler (TR / INT)</option>' + regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+      reg.value = regions.includes(selectedRegion) ? selectedRegion : "Tümü";
 
       const src = document.getElementById("source-filter");
       const sources = [...new Set(items.map(x => x.source).filter(Boolean))].sort();
       src.innerHTML = '<option value="Tümü">Tüm Kaynaklar</option>' + sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      src.value = sources.includes(selectedSource) ? selectedSource : "Tümü";
+    }
+
+    function getFilteredSortedItems() {
+      const q = query.trim().toLowerCase();
+      const now = Date.now();
+      const maxAge = selectedRange === "24h" ? 864e5 : selectedRange === "7d" ? 6048e5 : Infinity;
+
+      let filtered = items.filter(x => {
+        if (selectedCategory !== "Tümü" && x.category !== selectedCategory) return false;
+        if (selectedRegion !== "Tümü" && x.region !== selectedRegion) return false;
+        if (selectedSource !== "Tümü" && x.source !== selectedSource) return false;
+        if (unreadOnly && readUrls.has(x.url)) return false;
+        if (Number.isFinite(maxAge)) {
+          const ts = Date.parse(x.published || "");
+          if (!Number.isFinite(ts) || now - ts > maxAge) return false;
+        }
+        if (q && !`${x.title || ""} ${x.summary || ""} ${x.source || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (selectedSort === "source") {
+        filtered = [...filtered].sort((a, b) => (a.source || "").localeCompare(b.source || "", "tr"));
+      } else {
+        filtered = [...filtered].sort((a, b) => {
+          const ta = Date.parse(a.published || "");
+          const tb = Date.parse(b.published || "");
+          const va = Number.isFinite(ta) ? ta : -1;
+          const vb = Number.isFinite(tb) ? tb : -1;
+          return vb - va;
+        });
+      }
+      return filtered;
     }
 
     function render() {
@@ -947,18 +939,11 @@
         btn.type = "button";
         btn.textContent = cat;
         btn.setAttribute("aria-pressed", String(cat === selectedCategory));
-        btn.onclick = () => { selectedCategory = cat; render(); };
+        btn.onclick = () => { selectedCategory = cat; syncBulletinHash(); render(); };
         filters.appendChild(btn);
       });
 
-      const q = query.trim().toLowerCase();
-      const filtered = items.filter(x =>
-        (selectedCategory === "Tümü" || x.category === selectedCategory) &&
-        (selectedRegion === "Tümü" || x.region === selectedRegion) &&
-        (selectedSource === "Tümü" || x.source === selectedSource) &&
-        (!q || `${x.title || ""} ${x.summary || ""} ${x.source || ""}`.toLowerCase().includes(q))
-      );
-
+      const filtered = getFilteredSortedItems();
       const list = document.getElementById("list");
       list.innerHTML = filtered.length
         ? filtered.map(cardTemplate).join("")
@@ -996,6 +981,45 @@
     document.getElementById("drawer-report-btn").onclick = () => { closeDrawer(); document.getElementById("report-modal").classList.add("open"); };
     document.getElementById("report-close").onclick = () => document.getElementById("report-modal").classList.remove("open");
 
+    document.getElementById("unread-toggle").onclick = () => {
+      unreadOnly = !unreadOnly;
+      document.getElementById("unread-toggle").setAttribute("aria-pressed", String(unreadOnly));
+      syncBulletinHash();
+      render();
+    };
+    document.getElementById("clear-read-btn").onclick = () => {
+      readUrls.clear();
+      localStorage.setItem(READ_STORAGE_KEY, "[]");
+      renderStats();
+      render();
+      showToast("Okundu işaretleri temizlendi");
+    };
+    document.getElementById("copy-saved-md").onclick = async () => {
+      const savedItems = items.filter(x => savedUrls.has(x.url));
+      if (!savedItems.length) { showToast("Kopyalanacak kayıt yok"); return; }
+      const md = savedItems.map(x => `- **${x.title}** (${x.source}, ${x.category}) — [Kaynak](${x.url})`).join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast("Markdown brif kopyalandı");
+      } catch {
+        showToast("Kopyalama başarısız");
+      }
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) {
+        const search = document.getElementById("search");
+        if (search) {
+          e.preventDefault();
+          if (!document.getElementById("view-bulletin").classList.contains("active")) switchView("bulletin");
+          search.focus();
+        }
+      } else if (e.key === "Escape") {
+        closeDrawer();
+        document.getElementById("report-modal").classList.remove("open");
+      }
+    });
+
     document.getElementById("report-copy").onclick = async () => {
       try {
         await navigator.clipboard.writeText(buildReportText());
@@ -1016,11 +1040,15 @@
     };
 
     document.getElementById("search").oninput = e => { query = e.target.value; render(); };
-    document.getElementById("region").onchange = e => { selectedRegion = e.target.value; render(); };
+    document.getElementById("region").onchange = e => { selectedRegion = e.target.value; syncBulletinHash(); render(); };
     document.getElementById("source-filter").onchange = e => { selectedSource = e.target.value; render(); };
+    document.getElementById("range-filter").onchange = e => { selectedRange = e.target.value; render(); };
+    document.getElementById("sort-filter").onchange = e => { selectedSort = e.target.value; render(); };
 
     updateSavedCount();
-         fetch(`./docs/news.json?v=${Date.now()}`, { cache: "no-store" })
+    const openedFromHash = applyHashState();
+
+    fetch(`./docs/news.json?v=${Date.now()}`, { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(d => {
         items = Array.isArray(d) ? d : (Array.isArray(d.items) ? d.items : []);
@@ -1037,8 +1065,10 @@
 
         populateDropdowns();
         renderStats();
+        renderFeatured();
         renderHealth();
         render();
+        if (openedFromHash) switchView("bulletin", false);
         if (document.getElementById("view-saved").classList.contains("active")) renderSaved();
       })
       .catch(err => {
