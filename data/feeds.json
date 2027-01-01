@@ -75,8 +75,39 @@
     "category": "Uzay",
     "region": "TR",
     "tier": "resmi",
-    "enabled": false,
+    "type": "html",
+    "enabled": true,
     "max_items": 6,
-    "url": "https://tua.gov.tr/tr/haberler/rss.xml"
+    "url": "https://tua.gov.tr/tr/haberler"
+  },
+  {
+    "id": "simple-flying",
+    "name": "Simple Flying",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "sektor",
+    "enabled": true,
+    "max_items": 5,
+    "url": "https://simpleflying.com/feed/"
+  },
+  {
+    "id": "aerotime",
+    "name": "AeroTime",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "sektor",
+    "enabled": true,
+    "max_items": 5,
+    "url": "https://www.aerotime.aero/rss"
+  },
+  {
+    "id": "faa-news",
+    "name": "FAA News",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": false,
+    "max_items": 4,
+    "url": "https://www.faa.gov/news/feed/"
   }
 ]
