@@ -1,9 +1,9 @@
 {
   "brand": "FavKarman",
-  "updated_at": "2027-01-01T12:19:58.608802+00:00",
+  "updated_at": "2027-01-01T12:24:37.267729+00:00",
   "counts": {
     "Havacılık": 18,
-    "Uzay": 11
+    "Uzay": 5
   },
   "sources_health": [
     {
@@ -79,9 +79,9 @@
     {
       "id": "nasa-news",
       "name": "NASA Haberler",
-      "status": "ok",
-      "count": 6,
-      "reason": ""
+      "status": "error",
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "esa-haberler",
@@ -134,39 +134,6 @@
       "summary": "Bölgesel uçaklar ABD yurt içi havacılığının tam kalbinde yer alıyor.",
       "url": "https://simpleflying.com/3-us-regional-jets-53-flights-single-week/",
       "published": "2027-01-01T06:00:20+00:00",
-      "translated": true
-    },
-    {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "APOD – 1 Ocak 2027: Güney Yaz Gökyüzü Atlası",
-      "summary": "APOD Bilimi APOD APOD – 2027 1 Ocak: Bir… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
-      "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
-      "published": "2027-01-01T05:05:00+00:00",
-      "translated": true
-    },
-    {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "2027 ve Hala Sayılıyor",
-      "summary": "Kasırgalar, kayalar, çökeltiler ve kar yeni yılı müjdeliyor ve bu da kendine ait birkaç kilometre taşı rakamını beraberinde getiriyor.",
-      "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
-      "published": "2027-01-01T05:00:00+00:00",
-      "translated": true
-    },
-    {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "NASA, Başkan Trump'ın İki Partili 2026 Yetkilendirme Yasasını İmzalamasını Alkışladı",
-      "summary": "30 Aralık'ta Başkan Donald J. Trump, iki partili 2026 NASA Yetkilendirme Yasasını imzalayarak yasaya yön verdi ve ajans için 2027 mali yılı için finansman seviyelerine yetki verdi.",
-      "url": "https://www.nasa.gov/news-release/nasa/",
-      "published": "2027-01-01T03:02:03+00:00",
       "translated": true
     },
     {
@@ -225,17 +192,6 @@
       "translated": true
     },
     {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "Naber: NASA'dan Ocak 2027 Gökyüzü İzleme İpuçları",
-      "summary": "Süper Ay, Meteor Yağmuru ve Kuyruklu Yıldız Hilal evresindeki Venüs'ü bulun, Quadrantid meteor yağmurunu yakalayın ve yılın en yakın dolunayındaki iki krateri keşfedin. Daha sonra Encke kuyruklu yıldızını arayın!",
-      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
-      "published": "2026-12-31T17:00:05+00:00",
-      "translated": true
-    },
-    {
       "id": "aerotime",
       "source": "AeroTime",
       "category": "Havacılık",
@@ -255,17 +211,6 @@
       "summary": "ABD Başkanı Donald Trump, bu sorunu çözmek amacıyla yeni havacılık güvenliği mevzuatını yasalaştırdı… ABD Başkanı görevi, DCA hava trajedisinin AeroTime'da ilk kez ortaya çıkmasından yaklaşık iki yıl sonra ROTOR Yasasını yasalaştırdı.",
       "url": "https://www.aerotime.aero/articles/us-president-donald-trump-signs-rotor-act-dca-midair-tragedy",
       "published": "2026-12-31T16:23:20+00:00",
-      "translated": true
-    },
-    {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "Artemis III SLS Kısa Yığını Çıkıyor",
-      "summary": "NASA'nın Artemis III SLS (Uzay Fırlatma Sistemi) roketi, 28 Aralık 2026 tarihli bu fotoğrafta, NASA'nın Florida'daki Kennedy Uzay Merkezi'ndeki Kompleks 39B'yi Fırlatmak için Araç Montaj Binasından çıkarken kısa yığın konfigürasyonunda görülüyor.",
-      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
-      "published": "2026-12-31T15:38:20+00:00",
       "translated": true
     },
     {
@@ -299,17 +244,6 @@
       "summary": "Türk Hava Yolları, Airbus ile sipariş defterini A350-1000 geniş gövde sayısını artırırken aynı zamanda azaltıyor... Türk Hava Yolları'nın Airbus siparişini yeniden şekillendirdiği, 25 adet A350-900'ü A350-1000'e çevirdiği yazısı ilk olarak AeroTime'da ortaya çıktı.",
       "url": "https://www.aerotime.aero/articles/turkish-airlines-reshapes-airbus-order-switches-25-a350-900s-to-a350-1000s",
       "published": "2026-12-31T13:22:48+00:00",
-      "translated": true
-    },
-    {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "APOD: 31 Aralık 2026 – Lansmanlarla Geçen Bir Yıl",
-      "summary": "APOD Bilimi APOD APOD: 2026 31 Aralık – A… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
-      "published": "2026-12-31T05:05:00+00:00",
       "translated": true
     },
     {
