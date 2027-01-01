@@ -1,27 +1,34 @@
 {
-  "updated_at": "2027-01-01T06:51:01.671302+00:00",
+  "brand": "FavKarman",
+  "updated_at": "2027-01-01T11:30:16.842815+00:00",
   "counts": {
-    "Havacılık": 12,
-    "Uzay": 6
+    "Havacılık": 8,
+    "Uzay": 16
   },
   "sources_health": [
     {
       "id": "shgm",
       "name": "SHGM",
       "status": "ok",
-      "count": 6
+      "count": 8
     },
     {
-      "id": "nasa-havacilik",
-      "name": "NASA Havacılık",
+      "id": "nasa-news",
+      "name": "NASA Haberler",
       "status": "ok",
-      "count": 6
+      "count": 8
     },
     {
-      "id": "easa",
-      "name": "EASA",
-      "status": "disabled",
+      "id": "nasa-aeronautics",
+      "name": "NASA Havacılık",
+      "status": "error",
       "count": 0
+    },
+    {
+      "id": "esa-haberler",
+      "name": "ESA Haberler",
+      "status": "ok",
+      "count": 8
     },
     {
       "id": "tubitak",
@@ -30,15 +37,15 @@
       "count": 0
     },
     {
-      "id": "esa-haberler",
-      "name": "ESA Haberler",
-      "status": "ok",
-      "count": 6
+      "id": "icao",
+      "name": "ICAO",
+      "status": "error",
+      "count": 0
     },
     {
-      "id": "nasa-son-dakika-gelismeleri",
-      "name": "NASA Son Dakika Gelişmeleri",
-      "status": "disabled",
+      "id": "easa",
+      "name": "EASA",
+      "status": "error",
       "count": 0
     },
     {
@@ -46,194 +53,272 @@
       "name": "TUA",
       "status": "disabled",
       "count": 0
-    },
-    {
-      "id": "icao",
-      "name": "ICAO",
-      "status": "error",
-      "count": 0
     }
   ],
   "items": [
     {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "APOD – 1 Ocak 2027: Güney Yaz Gökyüzü Atlası",
+      "summary": "APOD Bilimi APOD APOD – 2027 1 Ocak: Bir… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+      "published": "2027-01-01T05:05:00+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "2027 ve Hala Sayılıyor",
+      "summary": "Kasırgalar, kayalar, çökeltiler ve kar yeni yılı müjdeliyor ve bu da kendine ait birkaç kilometre taşı rakamını beraberinde getiriyor.",
+      "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
+      "published": "2027-01-01T05:00:00+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "NASA, Başkan Trump'ın İki Partili 2026 Yetkilendirme Yasasını İmzalamasını Alkışladı",
+      "summary": "30 Aralık'ta Başkan Donald J. Trump, iki partili 2026 NASA Yetkilendirme Yasasını imzalayarak yasaya yön verdi ve ajans için 2027 mali yılı için finansman seviyelerine yetki verdi.",
+      "url": "https://www.nasa.gov/news-release/nasa/",
+      "published": "2027-01-01T03:02:03+00:00",
+      "translated": true
+    },
+    {
+      "id": "shgm",
+      "source": "SHGM",
+      "category": "Havacılık",
+      "region": "TR",
       "title": "2027 Yılı Hizmet Tarifesi Yayımlanmıştır",
-      "summary": "2027 Yılı Hizmet Tarifesi için tıklayınız. (Kaynak: SHGM)",
-      "category": "Havacılık",
-      "region": "TR",
-      "tier": "resmi",
-      "source": "SHGM",
+      "summary": "2027 Yılı Hizmet Tarifesi için tıklayınız.",
       "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7736-2027-yili-hizmet-tarifesi-yayimlanmistir",
-      "published": "Fri, 01 Jan 2027 01:45:37 +0300"
+      "published": "2026-12-31T22:45:37+00:00",
+      "translated": true
     },
     {
-      "title": "Hera’s underlit view of rocky asteroids",
-      "summary": "This latest image from the European Space Agency’s Hera mission for planetary defence flips the standard view of its target Didymos and Dimorphos asteroids: underlighting from the Sun exaggerates... (Kaynak: ESA Haberler)",
+      "id": "nasa-news",
+      "source": "NASA Haberler",
       "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
+      "title": "Naber: NASA'dan Ocak 2027 Gökyüzü İzleme İpuçları",
+      "summary": "Süper Ay, Meteor Yağmuru ve Kuyruklu Yıldız Hilal evresindeki Venüs'ü bulun, Quadrantid meteor yağmurunu yakalayın ve yılın en yakın dolunayındaki iki krateri keşfedin. Daha sonra Encke kuyruklu yıldızını arayın!",
+      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+      "published": "2026-12-31T17:00:05+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "Artemis III SLS Kısa Yığını Çıkıyor",
+      "summary": "NASA'nın Artemis III SLS (Uzay Fırlatma Sistemi) roketi, 28 Aralık 2026 tarihli bu fotoğrafta, NASA'nın Florida'daki Kennedy Uzay Merkezi'ndeki Kompleks 39B'yi Fırlatmak için Araç Montaj Binasından çıkarken kısa yığın konfigürasyonunda görülüyor.",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "published": "2026-12-31T15:38:20+00:00",
+      "translated": true
+    },
+    {
+      "id": "esa-haberler",
       "source": "ESA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "Hera'nın kayalık asteroitlerin az aydınlatılmış görüntüsü",
+      "summary": "Avrupa Uzay Ajansı'nın gezegen savunmasına yönelik Hera misyonundan alınan bu son görüntü, hedef Didymos ve Dimorphos asteroitlerine ilişkin standart görüşü tersine çeviriyor: Güneş'ten gelen alt ışık, her tümsek ve kırışıklığı abartıyor; tıpkı birisinin el fenerini tutması gibi...",
       "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
-      "published": "Thu, 31 Dec 2026 14:54:01 +0100"
+      "published": "2026-12-31T13:54:01+00:00",
+      "translated": true
     },
     {
-      "title": "Türkiye’nin Sivil Havacılık Emniyet Gözetiminde Önemli Başarı",
-      "summary": "Türkiye’nin ICAO Emniyet Gözetimi Etkin Uygulama Oranı %64,03’e Yükseldi Uluslararası Sivil Havacılık Örgütü (ICAO) tarafından yürütülen Küresel Emniyet Gözetimi Denetim Programı Sürekli… (Kaynak: SHGM)",
-      "category": "Havacılık",
-      "region": "TR",
-      "tier": "resmi",
-      "source": "SHGM",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7726-turkiye-nin-sivil-havacilik-emniyet-gozetiminde-onemli-basari",
-      "published": "Sat, 19 Dec 2026 12:41:05 +0300"
-    },
-    {
-      "title": "Six radar satellites join Italy’s IRIDE",
-      "summary": "Six Nimbus SAR satellites have joined the IRIDE constellation. The satellites were launched on Vega-C from Europe’s Spaceport in French Guiana. (Kaynak: ESA Haberler)",
+      "id": "nasa-news",
+      "source": "NASA Haberler",
       "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
+      "title": "APOD: 31 Aralık 2026 – Lansmanlarla Geçen Bir Yıl",
+      "summary": "APOD Bilimi APOD APOD: 2026 31 Aralık – A… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
+      "published": "2026-12-31T05:05:00+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "2027'ye Geri Sayım: Bir",
+      "summary": "Yeni Zelanda'nın Güney Adası üzerindeki uzun merceksi bulut \"1\" şeklini alacak şekilde uzanıyor.",
+      "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
+      "published": "2026-12-31T05:00:00+00:00",
+      "translated": true
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "2026 NASA Mühendislik ve Güvenlik Merkezi Onur Ödülleri",
+      "summary": "NESC Liderlik Ödülü Janelle L. Coutts Kurumlar arası işbirliğini ve karar alma sürecini ilerletmek için kimyasal, malzeme ve termal değerlendirmeleri yönlendiren olağanüstü teknik liderliğin takdiri olarak. Susana P.",
+      "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+      "published": "2026-12-30T20:20:27+00:00",
+      "translated": true
+    },
+    {
+      "id": "esa-haberler",
       "source": "ESA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "Altı radar uydusu İtalya'nın IRIDE'sine katıldı",
+      "summary": "Altı Nimbus SAR uydusu IRIDE takımyıldızına katıldı. Uydular, Avrupa'nın Fransız Guyanası'ndaki Uzay Üssü'nden Vega-C'ye fırlatıldı.",
       "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
-      "published": "Mon, 28 Dec 2026 13:30:00 +0100"
+      "published": "2026-12-28T12:30:00+00:00",
+      "translated": true
     },
     {
-      "title": "UED-2026/1 SAYILI GENELGE TASLAĞI (Rev.01) HAKKINDA GÖRÜŞ ALINMASI",
-      "summary": "Genel Müdürlüğümüzce 15/9/2026 tarihinde yayımlanan \"Uçuşa Elverişlilik Talimatları Kabul Edilebilir Uygulama Usul ve Esasları ile Rehber Dokümanlar ve Alternatif Uyum Gösterim Yöntemi Onayı... (Kaynak: SHGM)",
-      "category": "Havacılık",
-      "region": "TR",
-      "tier": "resmi",
-      "source": "SHGM",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7721-ued-2026-1-sayili-genelge-taslagi-rev-01-hakkinda-gorus-alinmasi",
-      "published": "Sun, 13 Dec 2026 16:01:20 +0300"
-    },
-    {
-      "title": "Hera’s asteroids spotlit in sunlight",
-      "summary": "An alternative view from the European Space Agency’s Hera mission for planetary defence of the Didymos and Dimorphos asteroids, seen here bathed in direct sunlight from just 13.8 km away. (Kaynak: ESA Haberler)",
+      "id": "esa-haberler",
+      "source": "ESA Haberler",
       "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
-      "source": "ESA Haberler",
+      "title": "Hera'nın asteroitleri güneş ışığında parlıyor",
+      "summary": "Avrupa Uzay Ajansı'nın Didymos ve Dimorphos asteroitlerinin gezegensel savunmasına yönelik Hera misyonundan alternatif bir görüntü, burada sadece 13,8 km uzaklıktan doğrudan güneş ışığı altında görülüyor.",
       "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
-      "published": "Wed, 23 Dec 2026 14:56:16 +0100"
+      "published": "2026-12-23T13:56:16+00:00",
+      "translated": true
     },
     {
-      "title": "Hava Aracı Bakım Lisansı Talimatı (SHT-66) 02 nolu revizyon taslağı hazırlanmış olup sektör görüşüne açılmıştır.",
-      "summary": "Taslak Talimata ilişkin görüş ve önerilerin, en geç 25.12.2026 tarihine kadar aşağıdaki Görüş Bildirme Formu doldurularak airw.66@shgm.gov.tr adresine bildirilmesi gerekmektedir. (Kaynak: SHGM)",
-      "category": "Havacılık",
-      "region": "TR",
-      "tier": "resmi",
-      "source": "SHGM",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7720-sht-66-hava-araci-bakim-li-sansi-tali-mati-rev-02-taslak-dokumani-hazirlanmis-olup-paydas-goruslerine-acilmistir",
-      "published": "Fri, 11 Dec 2026 10:59:26 +0300"
-    },
-    {
-      "title": "Extended Hera mission will go to unknown asteroid",
-      "summary": "The European Space Agency’s Hera mission for planetary defence will go on to visit a third asteroid once its current exploration of the Didymos and Dimorphos binary system comes to an end next year. (Kaynak: ESA Haberler)",
+      "id": "esa-haberler",
+      "source": "ESA Haberler",
       "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
-      "source": "ESA Haberler",
+      "title": "Genişletilmiş Hera misyonu bilinmeyen asteroitlere gidecek",
+      "summary": "Avrupa Uzay Ajansı'nın gezegen savunmasına yönelik Hera misyonu, Didymos ve Dimorphos ikili sistemi üzerindeki mevcut araştırması gelecek yıl sona erdiğinde üçüncü bir asteroidi ziyaret etmeye devam edecek.",
       "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-      "published": "Tue, 22 Dec 2026 10:59:14 +0100"
+      "published": "2026-12-22T09:59:14+00:00",
+      "translated": true
     },
     {
-      "title": "Genel Müdürümüz Prof. Dr. Kemal Yüksek'ten 7 Aralık Dünya Sivil Havacılık Günü Mesajı",
-      "summary": "Değerli havacılık ailemiz, Bugün, insanlığın sınırları aşma iradesinin, bilimin, teknolojinin ve uluslararası iş birliğinin en güçlü sembollerinden biri olan Dünya Sivil Havacılık Günü'nü kutluyoruz. (Kaynak: SHGM)",
-      "category": "Havacılık",
-      "region": "TR",
-      "tier": "resmi",
-      "source": "SHGM",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7718-genel-mudurumuz-prof-dr-kemal-yuksek-039-ten-7-aralik-dunya-sivil-havacilik-gunu-quot-mesaji",
-      "published": "Mon, 07 Dec 2026 10:53:09 +0300"
-    },
-    {
-      "title": "Artemis solar wing controller tested in Europe",
-      "summary": "The technology responsible for moving the European Service Module’s solar arrays that power NASA’s Orion spacecraft was recently tested at ESTEC, ESA’s technical centre in the Netherlands. (Kaynak: ESA Haberler)",
+      "id": "esa-haberler",
+      "source": "ESA Haberler",
       "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
-      "source": "ESA Haberler",
+      "title": "Artemis güneş kanadı kontrol cihazı Avrupa'da test edildi",
+      "summary": "NASA'nın Orion uzay aracına güç sağlayan Avrupa Servis Modülünün güneş panellerini hareket ettirmekten sorumlu olan teknoloji, yakın zamanda ESA'nın Hollanda'daki teknik merkezi ESTEC'te test edildi.",
       "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
-      "published": "Tue, 22 Dec 2026 09:58:32 +0100"
+      "published": "2026-12-22T08:58:32+00:00",
+      "translated": true
     },
     {
-      "title": "Bilgi Güvenliği Politikası Yayımlanmıştır",
-      "summary": "Kurumsal bilgi varlıklarının korunması ve bilgi güvenliği süreçlerinin etkin şekilde yönetilmesi amacıyla Bilgi Güvenliği Politikası yayımlanmıştır. (Kaynak: SHGM)",
-      "category": "Havacılık",
-      "region": "TR",
-      "tier": "resmi",
-      "source": "SHGM",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7715-bilgi-guvenligi-politikasi-yayimlanmistir",
-      "published": "Thu, 26 Nov 2026 16:20:15 +0300"
-    },
-    {
-      "title": "New brain for Galileo",
-      "summary": "Sixteen Galileo Second Generation satellites will join the current fleet in the coming years. (Kaynak: ESA Haberler)",
+      "id": "esa-haberler",
+      "source": "ESA Haberler",
       "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
-      "source": "ESA Haberler",
+      "title": "Galileo'ya yeni beyin",
+      "summary": "Önümüzdeki yıllarda on altı Galileo İkinci Nesil uydu mevcut filoya katılacak. Yeni bir sinyal üreteci, \"beyni\" de dahil olmak üzere bir dizi yeni özellik sayesinde benzeri görülmemiş konumlandırma, navigasyon ve zamanlama yetenekleri sunacaklar.",
       "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/new-brain-for-galileo",
-      "published": "Mon, 21 Dec 2026 16:12:00 +0100"
+      "published": "2026-12-21T15:12:00+00:00",
+      "translated": true
     },
     {
-      "title": "NASA Takes Quantum Communications to Skies",
-      "summary": "In a first for U.S. (Kaynak: NASA Havacılık)",
-      "category": "Havacılık",
+      "id": "esa-haberler",
+      "source": "ESA Haberler",
+      "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
-      "source": "NASA Havacılık",
-      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
-      "published": "Fri, 18 Dec 2026 19:22:10 +0000"
+      "title": "Hera asteroit görevi kayalara karşı: sırada ne var?",
+      "summary": "Avrupa Uzay Ajansı'nın gezegen savunmasına yönelik Hera misyonu, bu sonbaharda hedef ikili asteroit sistemine yaklaşırken, aygıtları bir çift asteroitten daha fazlasını tespit ediyordu.",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
+      "published": "2026-12-21T13:58:23+00:00",
+      "translated": true
     },
     {
-      "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes",
-      "summary": "For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. (Kaynak: NASA Havacılık)",
+      "id": "shgm",
+      "source": "SHGM",
       "category": "Havacılık",
-      "region": "INT",
-      "tier": "resmi",
-      "source": "NASA Havacılık",
-      "url": "https://www.nasa.gov/aeronautics/first-portion-nasa-hybrid-jet-engine-project/",
-      "published": "Thu, 03 Dec 2026 18:00:00 +0000"
+      "region": "TR",
+      "title": "Türkiye’nin Sivil Havacılık Emniyet Gözetiminde Önemli Başarı",
+      "summary": "SHGM kaynağından havacılık gelişmesi: Türkiye’nin Sivil Havacılık Emniyet Gözetiminde Önemli Başarı.",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7726-turkiye-nin-sivil-havacilik-emniyet-gozetiminde-onemli-basari",
+      "published": "2026-12-19T09:41:05+00:00",
+      "translated": true
     },
     {
-      "title": "NASA to Conduct Low-Altitude Flights Over Texas Farmland",
-      "summary": "Editor’s Note: This article was originally published on Oct. 15, 2026, and has been updated to correct the location and update the duration of the flight deployment. (Kaynak: NASA Havacılık)",
-      "category": "Havacılık",
+      "id": "esa-haberler",
+      "source": "ESA Haberler",
+      "category": "Uzay",
       "region": "INT",
-      "tier": "resmi",
-      "source": "NASA Havacılık",
-      "url": "https://www.nasa.gov/general/nasa-to-conduct-low-altitude-flights-over-texas-farmland/",
-      "published": "Tue, 17 Nov 2026 17:12:20 +0000"
+      "title": "Kanıtlar birikiyor: Webb, oluşan ilk yıldızlardan bazılarını ayrıntılarıyla anlatıyor",
+      "summary": "Gökbilimciler uzun süredir, hidrojen ve helyumdan oluşan geniş, 'artık' ilkel gaz bulutlarının Büyük Patlama'dan sonra yüz milyonlarca yıl boyunca rahatsız edilmeden asılı kaldıklarını teorileştiriyorlardı. Ancak daha sonra bu bulutlar çökerek kendi yıldızlarını oluşturdular.",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
+      "published": "2026-12-18T13:00:00+00:00",
+      "translated": true
     },
     {
-      "title": "Through NASA’s Lens: Capturing Space Shuttle Endeavour’s Move to LA",
-      "summary": "As a new exhibit opens showcasing NASA’s space shuttle Endeavour, NASA photographers look back at the final mission. These photographers documented the iconic images shared around the world on Sept. (Kaynak: NASA Havacılık)",
+      "id": "shgm",
+      "source": "SHGM",
       "category": "Havacılık",
-      "region": "INT",
-      "tier": "resmi",
-      "source": "NASA Havacılık",
-      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/through-nasas-lens-capturing-space-shuttle-endeavours-move-to-la/",
-      "published": "Thu, 12 Nov 2026 13:00:00 +0000"
+      "region": "TR",
+      "title": "UED-2026/1 SAYILI GENELGE TASLAĞI (Rev.01) HAKKINDA GÖRÜŞ ALINMASI",
+      "summary": "Genel Müdürlüğümüzce 15/9/2026 tarihinde yayımlanan \"Uçuşa Elverişlilik Talimatları Kabul Edilebilir Uygulama Usul ve Esasları ile Rehber Dokümanlar ve Alternatif Uyum Gösterim Yöntemi Onayı Genelgesi\"nde (UED-2026/1) değişiklik yapılmasına ilişkin…",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7721-ued-2026-1-sayili-genelge-taslagi-rev-01-hakkinda-gorus-alinmasi",
+      "published": "2026-12-13T13:01:20+00:00",
+      "translated": true
     },
     {
-      "title": "MAX POWER: NASA’s Inaugural Aerospace Expo Ignites America’s Future",
-      "summary": "Thousands gathered over several days in early November to experience MAX POWER – NASA’s first exhibition of America’s superiority in space, aeronautics, and technology on and around the agency’s... (Kaynak: NASA Havacılık)",
+      "id": "shgm",
+      "source": "SHGM",
       "category": "Havacılık",
-      "region": "INT",
-      "tier": "resmi",
-      "source": "NASA Havacılık",
-      "url": "https://www.nasa.gov/general/max-power-nasas-inaugural-aerospace-expo-ignites-americas-future/",
-      "published": "Mon, 09 Nov 2026 16:07:10 +0000"
+      "region": "TR",
+      "title": "Hava Aracı Bakım Lisansı Talimatı (SHT-66) 02 nolu revizyon taslağı hazırlanmış olup sektör görüşüne açılmıştır.",
+      "summary": "Taslak Talimata ilişkin görüş ve önerilerin, en geç 25.12.2026 tarihine kadar aşağıdaki Görüş Bildirme Formu doldurularak airw.66@shgm.gov.tr adresine bildirilmesi gerekmektedir. Bu tarihten sonra iletilen görüşler değerlendirmeye alınmayacaktır.…",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7720-sht-66-hava-araci-bakim-li-sansi-tali-mati-rev-02-taslak-dokumani-hazirlanmis-olup-paydas-goruslerine-acilmistir",
+      "published": "2026-12-11T07:59:26+00:00",
+      "translated": true
     },
     {
-      "title": "NASA Announces X-70 Experimental Aircraft to Advance Flight Research",
-      "summary": "On Wednesday, NASA unveiled its newest experimental aircraft, the X-70 Fractal, during the UP.Summit at the agency’s Kennedy Space Center in Florida. (Kaynak: NASA Havacılık)",
+      "id": "shgm",
+      "source": "SHGM",
       "category": "Havacılık",
-      "region": "INT",
-      "tier": "resmi",
-      "source": "NASA Havacılık",
-      "url": "https://www.nasa.gov/news-release/nasa-announces-x-70-experimental-aircraft-to-advance-flight-research/",
-      "published": "Thu, 05 Nov 2026 01:43:21 +0000"
+      "region": "TR",
+      "title": "Genel Müdürümüz Prof. Dr. Kemal Yüksek'ten 7 Aralık Dünya Sivil Havacılık Günü Mesajı",
+      "summary": "Değerli havacılık ailemiz, Bugün, insanlığın sınırları aşma iradesinin, bilimin, teknolojinin ve uluslararası iş birliğinin en güçlü sembollerinden biri olan Dünya Sivil Havacılık Günü'nü kutluyoruz. Havacılık artık insanları ve şehirleri birbirine…",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7718-genel-mudurumuz-prof-dr-kemal-yuksek-039-ten-7-aralik-dunya-sivil-havacilik-gunu-quot-mesaji",
+      "published": "2026-12-07T07:53:09+00:00",
+      "translated": true
+    },
+    {
+      "id": "shgm",
+      "source": "SHGM",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "Bilgi Güvenliği Politikası Yayımlanmıştır",
+      "summary": "Kurumsal bilgi varlıklarının korunması ve bilgi güvenliği süreçlerinin etkin şekilde yönetilmesi amacıyla Bilgi Güvenliği Politikası yayımlanmıştır. ISO/IEC 27001:2022 standardı esas alınarak hazırlanan politika ile bilgi güvenliği risklerinin etkin…",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7715-bilgi-guvenligi-politikasi-yayimlanmistir",
+      "published": "2026-11-26T13:20:15+00:00",
+      "translated": true
+    },
+    {
+      "id": "shgm",
+      "source": "SHGM",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "Sözleşmeli Personel Alımı Sözlü Değerlendirmeye Katılmaya Hak Kazanan Adaylar hakkında",
+      "summary": "Genel Müdürlüğümüzce 08/09/2026 tarihinde yayımlanan sözleşmeli personel alım ilanı kapsamında yapılan yazılı sınav aşaması tamamlanmış olup, sözlü değerlendirmeye katılmaya hak kazanan adaylar aşağıdaki linkte listelenmiştir. İlanen duyurulur. İlan…",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7705-sozlesmeli-personel-alimi-sozlu-degerlendirmeye-katilmaya-hak-kazanan-adaylar-hakkinda",
+      "published": "2026-11-19T06:26:00+00:00",
+      "translated": true
+    },
+    {
+      "id": "shgm",
+      "source": "SHGM",
+      "category": "Havacılık",
+      "region": "TR",
+      "title": "SHY-CNS/MÂNİA Yönetmeliği Yayımlanmıştır",
+      "summary": "Haberleşme, Seyrüsefer Ve Gözetim Sistemleri Mânia Kriterleri Hakkında Yönetmelik (SHY-CNS/MÂNİA) yayımlanmıştır. https://www.resmigazete.gov.tr/eskiler/2026/11/20261105-1.htm Kamuoyuna saygıyla duyurulur.",
+      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7700-shy-cns-mani-a-yonetmeligi-yayimlanmistir",
+      "published": "2026-11-11T11:19:38+00:00",
+      "translated": true
     }
   ]
 }
