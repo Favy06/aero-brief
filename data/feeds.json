@@ -6,34 +6,28 @@
     "region": "TR",
     "tier": "resmi",
     "enabled": true,
+    "max_items": 8,
     "url": "https://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
-    "id": "nasa-havacilik",
+    "id": "nasa-news",
+    "name": "NASA Haberler",
+    "category": "Uzay",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 8,
+    "url": "https://www.nasa.gov/news-release/feed/"
+  },
+  {
+    "id": "nasa-aeronautics",
     "name": "NASA Havacılık",
     "category": "Havacılık",
     "region": "INT",
     "tier": "resmi",
     "enabled": true,
-    "url": "https://www.nasa.gov/rss/aeronautics.rss"
-  },
-  {
-    "id": "easa",
-    "name": "EASA",
-    "category": "Havacılık",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": false,
-    "url": "https://www.easa.europa.eu/en/newsroom-and-events/news.rss"
-  },
-  {
-    "id": "tubitak",
-    "name": "TÜBİTAK",
-    "category": "Uzay",
-    "region": "TR",
-    "tier": "resmi",
-    "enabled": true,
-    "url": "https://www.tubitak.gov.tr/haberler/rss.xml"
+    "max_items": 6,
+    "url": "https://www.nasa.gov/technology/aeronautics/feed/"
   },
   {
     "id": "esa-haberler",
@@ -42,25 +36,18 @@
     "region": "INT",
     "tier": "resmi",
     "enabled": true,
+    "max_items": 8,
     "url": "https://www.esa.int/rssfeed/TopNews"
   },
   {
-    "id": "nasa-son-dakika-gelismeleri",
-    "name": "NASA Son Dakika Gelişmeleri",
-    "category": "Uzay",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": false,
-    "url": "https://www.nasa.gov/2026-news-releases"
-  },
-  {
-    "id": "tua",
-    "name": "TUA",
+    "id": "tubitak",
+    "name": "TÜBİTAK",
     "category": "Uzay",
     "region": "TR",
     "tier": "resmi",
-    "enabled": false,
-    "url": "https://tua.gov.tr/tr/haberler/rss.xml"
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.tubitak.gov.tr/haberler/rss.xml"
   },
   {
     "id": "icao",
@@ -69,6 +56,27 @@
     "region": "INT",
     "tier": "resmi",
     "enabled": true,
+    "max_items": 6,
     "url": "https://www.icao.int/news.rss.xml"
+  },
+  {
+    "id": "easa",
+    "name": "EASA",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.easa.europa.eu/en/newsroom-and-events/news.rss"
+  },
+  {
+    "id": "tua",
+    "name": "TUA",
+    "category": "Uzay",
+    "region": "TR",
+    "tier": "resmi",
+    "enabled": false,
+    "max_items": 6,
+    "url": "https://tua.gov.tr/tr/haberler/rss.xml"
   }
 ]
