@@ -10,75 +10,28 @@
     "url": "https://web.shgm.gov.tr/rss.php?tr/duyurular"
   },
   {
-    "id": "nasa-news",
-    "name": "NASA Haberler",
-    "category": "Uzay",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": true,
-    "max_items": 8,
-    "url": "https://www.nasa.gov/news-release/feed/"
-  },
-  {
-    "id": "nasa-aeronautics",
-    "name": "NASA Havacılık",
+    "id": "thy-basin",
+    "name": "Türk Hava Yolları",
     "category": "Havacılık",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": true,
-    "max_items": 6,
-    "url": "https://www.nasa.gov/technology/aeronautics/feed/"
-  },
-  {
-    "id": "esa-haberler",
-    "name": "ESA Haberler",
-    "category": "Uzay",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": true,
-    "max_items": 8,
-    "url": "https://www.esa.int/rssfeed/TopNews"
-  },
-  {
-    "id": "tubitak",
-    "name": "TÜBİTAK",
-    "category": "Uzay",
-    "region": "TR",
-    "tier": "resmi",
-    "enabled": true,
-    "max_items": 6,
-    "url": "https://www.tubitak.gov.tr/haberler/rss.xml"
-  },
-  {
-    "id": "icao",
-    "name": "ICAO",
-    "category": "Havacılık",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": true,
-    "max_items": 6,
-    "url": "https://www.icao.int/news.rss.xml"
-  },
-  {
-    "id": "easa",
-    "name": "EASA",
-    "category": "Havacılık",
-    "region": "INT",
-    "tier": "resmi",
-    "enabled": true,
-    "max_items": 6,
-    "url": "https://www.easa.europa.eu/en/newsroom-and-events/news.rss"
-  },
-  {
-    "id": "tua",
-    "name": "TUA",
-    "category": "Uzay",
     "region": "TR",
     "tier": "resmi",
     "type": "html",
+    "link_prefix": "/tr-tr/basin-odasi/",
     "enabled": true,
-    "max_items": 6,
-    "url": "https://tua.gov.tr/tr/haberler"
+    "max_items": 5,
+    "url": "https://www.turkishairlines.com/tr-tr/basin-odasi/haberler-ve-basin-bultenleri/"
+  },
+  {
+    "id": "pegasus-basin",
+    "name": "Pegasus",
+    "category": "Havacılık",
+    "region": "TR",
+    "tier": "resmi",
+    "type": "html",
+    "link_prefix": "/basin-odasi/",
+    "enabled": true,
+    "max_items": 5,
+    "url": "https://www.flypgs.com/basin-odasi/bultenler"
   },
   {
     "id": "simple-flying",
@@ -101,6 +54,36 @@
     "url": "https://www.aerotime.aero/rss"
   },
   {
+    "id": "nasa-aeronautics",
+    "name": "NASA Havacılık",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.nasa.gov/technology/aeronautics/feed/"
+  },
+  {
+    "id": "icao",
+    "name": "ICAO",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.icao.int/news.rss.xml"
+  },
+  {
+    "id": "easa",
+    "name": "EASA",
+    "category": "Havacılık",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": false,
+    "max_items": 6,
+    "url": "https://www.easa.europa.eu/en/newsroom-and-events/news.rss"
+  },
+  {
     "id": "faa-news",
     "name": "FAA News",
     "category": "Havacılık",
@@ -109,5 +92,47 @@
     "enabled": false,
     "max_items": 4,
     "url": "https://www.faa.gov/news/feed/"
+  },
+  {
+    "id": "tua",
+    "name": "TUA",
+    "category": "Uzay",
+    "region": "TR",
+    "tier": "resmi",
+    "type": "html",
+    "link_prefix": "/tr/haberler/",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://tua.gov.tr/tr/haberler"
+  },
+  {
+    "id": "tubitak",
+    "name": "TÜBİTAK",
+    "category": "Uzay",
+    "region": "TR",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.tubitak.gov.tr/haberler/rss.xml"
+  },
+  {
+    "id": "nasa-news",
+    "name": "NASA Haberler",
+    "category": "Uzay",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.nasa.gov/news-release/feed/"
+  },
+  {
+    "id": "esa-haberler",
+    "name": "ESA Haberler",
+    "category": "Uzay",
+    "region": "INT",
+    "tier": "resmi",
+    "enabled": true,
+    "max_items": 6,
+    "url": "https://www.esa.int/rssfeed/TopNews"
   }
 ]
