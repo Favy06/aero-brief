@@ -1,9 +1,16 @@
-name: Update Aero Brief
+name: Update FavKarman
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "30 2 * * *"   # 05:30 TSİ
+    - cron: "30 8 * * *"   # 11:30 TSİ
+    - cron: "30 14 * * *"  # 17:30 TSİ
+    - cron: "30 19 * * *"  # 22:30 TSİ
   workflow_dispatch:
+
+concurrency:
+  group: favkarman-news-pipeline
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -20,197 +27,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install feedparser deep-translator
+      - name: Build and verify news
+        env:
+          USER_AGENT: FavKarmanBot/1.1 (+https://github.com/favy06/aero-brief)
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TRANSLATE_INT: "1"
+        run: python scripts/build_news.py
 
-      - name: Fetch feeds to docs/news.json
-        run: |
-          python - <<'EOF'
-          import datetime, json, os, re, time, feedparser
-          from deep_translator import GoogleTranslator
-
-          translator = GoogleTranslator(source="auto", target="tr")
-
-          # Gürültü filtreleri (genel kurum duyurularındaki alakasız içerikleri eler)
-          BLOCK_WORDS = (
-              "ödül", "teşvik ödülü", "hizmet ödülü", "burs", "ihale",
-              "personel alımı", "kadro", "sınav sonucu", "sempozyum",
-              "çalıştay", "kvkk", "tebliğ", "yönetmelik eki"
-          )
-          AERO_SPACE_WORDS = (
-              "havacılık", "uçak", "havalimanı", "icao", "shgm", "easa", "faa",
-              "iha", "siha", "jet", "motor", "emniyet", "uçuş", "pilot", "kargo",
-              "uzay", "roket", "uydu", "yörünge", "teleskop", "mars", "ay",
-              "iss", "nasa", "esa", "spacex", "fırlatma", "astronot", "gezegen",
-              "galaksi", "göktaşı", "asteroid", "artemis", "starship", "falcon"
-          )
-
-          def clean_text(raw):
-              txt = re.sub(r"<[^>]+>", " ", raw or "")
-              return re.sub(r"\s+", " ", txt).strip()
-
-          def first_sentences(text, max_chars=200):
-              if not text:
-                  return ""
-              parts = re.split(r"(?<=[.!?])\s+", text)
-              out = ""
-              for p in parts:
-                  if len(out) + len(p) <= max_chars:
-                      out = (out + " " + p).strip()
-                  else:
-                      break
-              if not out:
-                  out = text[:max_chars].rsplit(" ", 1)[0].strip() + "..."
-              return out
-
-          def to_tr(text, region):
-              if not text or region == "TR":
-                  return text
-              try:
-                  time.sleep(0.4)
-                  return clean_text(translator.translate(text[:450])) or text
-              except Exception:
-                  return text
-
-          def is_relevant(title_tr, desc_tr, source):
-              haystack = f"{title_tr} {desc_tr}".lower()
-              if any(w in haystack for w in BLOCK_WORDS):
-                  return False
-              # Genel kurum akışlarında (örn. TÜBİTAK) mutlaka havacılık/uzay terimi ara
-              if "genel" in source.lower():
-                  return any(w in haystack for w in AERO_SPACE_WORDS)
-              return True
-
-          with open("data/feeds.json", "r", encoding="utf-8") as f:
-              feeds = json.load(f)
-
-          buckets = {}
-          sources_health = []
-          seen_urls = set()
-          seen_titles = set()
-
-          for feed in feeds:
-              feed_id = feed.get("id") or feed.get("name", "kaynak")
-              source = feed.get("name", "Kaynak")
-              cat = feed.get("category", "Genel")
-              region = feed.get("region", "INT")
-              tier = feed.get("tier", "resmi")
-              enabled = feed.get("enabled", True)
-              url = (feed.get("url") or "").strip()
-
-              if not enabled or not url or url.startswith("BURAYA_"):
-                  sources_health.append({
-                      "id": feed_id,
-                      "name": source,
-                      "status": "disabled",
-                      "count": 0,
-                  })
-                  continue
-
-              try:
-                  parsed = feedparser.parse(url, agent="AeroBriefBot/1.0")
-                  if getattr(parsed, "bozo", 0) and not getattr(parsed, "entries", None):
-                      raise RuntimeError("Feed parse error")
-              except Exception:
-                  sources_health.append({
-                      "id": feed_id,
-                      "name": source,
-                      "status": "error",
-                      "count": 0,
-                  })
-                  continue
-
-              buckets.setdefault(cat, [])
-              added_for_source = 0
-
-              for entry in (parsed.entries or [])[:8]:
-                  raw_title = clean_text(entry.get("title", ""))
-                  link = (entry.get("link") or "").strip()
-                  norm_title = raw_title.lower()
-
-                  if (
-                      not raw_title
-                      or not link.startswith(("http://", "https://"))
-                      or link in seen_urls
-                      or norm_title in seen_titles
-                  ):
-                      continue
-
-                  seen_urls.add(link)
-                  seen_titles.add(norm_title)
-
-                  raw_desc = clean_text(entry.get("summary", entry.get("description", "")))
-                  # Özet başlıkla aynı cümleyle başlıyorsa tekrar eden başlığı kes
-                  if raw_desc.lower().startswith(norm_title):
-                      raw_desc = raw_desc[len(raw_title):].lstrip(" :-–—.,")
-
-                  short_desc = first_sentences(raw_desc, max_chars=200)
-                  title_tr = to_tr(raw_title, region)
-                  desc_tr = to_tr(short_desc, region)
-
-                  if desc_tr.lower().startswith(title_tr.lower()):
-                      desc_tr = desc_tr[len(title_tr):].lstrip(" :-–—.,")
-
-                  if not is_relevant(title_tr, desc_tr, source):
-                      continue
-
-                  if desc_tr:
-                      safe_summary = f"{desc_tr} (Kaynak: {source})"
-                  else:
-                      safe_summary = f"{source} tarafından yayımlanan güncel gelişme."
-
-                  buckets[cat].append({
-                      "title": title_tr,
-                      "summary": safe_summary,
-                      "category": cat,
-                      "region": region,
-                      "tier": tier,
-                      "source": source,
-                      "url": link,
-                      "published": entry.get("published", ""),
-                  })
-                  added_for_source += 1
-                  if added_for_source >= 6:
-                      break
-
-              sources_health.append({
-                  "id": feed_id,
-                  "name": source,
-                  "status": "ok" if added_for_source > 0 else "empty",
-                  "count": added_for_source,
-              })
-
-          balanced = []
-          queues = [list(v) for v in buckets.values() if v]
-          while queues and len(balanced) < 30:
-              next_queues = []
-              for q in queues:
-                  if q and len(balanced) < 30:
-                      balanced.append(q.pop(0))
-                  if q:
-                      next_queues.append(q)
-              queues = next_queues
-
-          counts = {}
-          for item in balanced:
-              c = item.get("category", "Genel")
-              counts[c] = counts.get(c, 0) + 1
-
-          os.makedirs("docs", exist_ok=True)
-          out = {
-              "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "counts": counts,
-              "sources_health": sources_health,
-              "items": balanced,
-          }
-          with open("docs/news.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, ensure_ascii=False, indent=2)
-          EOF
-
-      - name: Commit news.json
+      - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/news.json
-          git diff --staged --quiet || git commit -m "chore: update news.json"
-          git push
+          git add docs/news.json docs/qa_report.json data/seen_ids.json data/translation_cache.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(news): update FavKarman bulletin"
+            git push
+          fi
