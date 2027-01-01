@@ -1,91 +1,119 @@
 {
   "brand": "FavKarman",
-  "updated_at": "2027-01-01T11:56:03.291049+00:00",
+  "updated_at": "2027-01-01T12:12:56.828828+00:00",
   "counts": {
-    "Havacılık": 23,
-    "Uzay": 12
+    "Havacılık": 18,
+    "Uzay": 11
   },
   "sources_health": [
     {
       "id": "shgm",
       "name": "SHGM",
       "status": "ok",
-      "count": 8
+      "count": 6,
+      "reason": ""
     },
     {
       "id": "thy-basin",
       "name": "Türk Hava Yolları",
-      "status": "error",
-      "count": 0
-    },
-    {
-      "id": "pegasus-basin",
-      "name": "Pegasus",
-      "status": "ok",
-      "count": 5
+      "status": "disabled",
+      "count": 0,
+      "reason": "Kapalı"
     },
     {
       "id": "simple-flying",
       "name": "Simple Flying",
       "status": "ok",
-      "count": 5
+      "count": 7,
+      "reason": ""
     },
     {
       "id": "aerotime",
       "name": "AeroTime",
       "status": "ok",
-      "count": 5
+      "count": 5,
+      "reason": ""
     },
     {
       "id": "nasa-aeronautics",
       "name": "NASA Havacılık",
       "status": "error",
-      "count": 0
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "icao",
       "name": "ICAO",
       "status": "error",
-      "count": 0
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "easa",
       "name": "EASA",
-      "status": "disabled",
-      "count": 0
+      "status": "error",
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "faa-news",
       "name": "FAA News",
-      "status": "disabled",
-      "count": 0
+      "status": "error",
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "tua",
       "name": "TUA",
       "status": "error",
-      "count": 0
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "tubitak",
       "name": "TÜBİTAK",
       "status": "error",
-      "count": 0
+      "count": 0,
+      "reason": "HTTP / Bağlantı hatası"
     },
     {
       "id": "nasa-news",
       "name": "NASA Haberler",
       "status": "ok",
-      "count": 6
+      "count": 6,
+      "reason": ""
     },
     {
       "id": "esa-haberler",
       "name": "ESA Haberler",
       "status": "ok",
-      "count": 6
+      "count": 5,
+      "reason": ""
     }
   ],
   "items": [
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Back After 3 Years: British Airways' 14-Hour Nonstop Heathrow Route Returns In Under 90 Days",
+      "summary": "The carrier last flew nonstop to this major nation in October 2023...",
+      "url": "https://simpleflying.com/back-after-3-years-british-airways-14-hour-nonstop-heathrow-route-returns-in-under-90-days/",
+      "published": "2027-01-01T12:00:21+00:00",
+      "translated": false
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "The Year Air Canada Started As Trans-Canada Air Lines Flying Just 2 Lockheed Electras",
+      "summary": "This is the origin story of Canada's largest airline.",
+      "url": "https://simpleflying.com/year-air-canada-started-trans-canada-air-lines-flying-just-2-lockheed-electras/",
+      "published": "2027-01-01T12:00:21+00:00",
+      "translated": false
+    },
     {
       "id": "simple-flying",
       "source": "Simple Flying",
@@ -329,17 +357,6 @@
       "translated": true
     },
     {
-      "id": "esa-haberler",
-      "source": "ESA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "Galileo'ya yeni beyin",
-      "summary": "Önümüzdeki yıllarda on altı Galileo İkinci Nesil uydu mevcut filoya katılacak. Yeni bir sinyal üreteci, \"beyni\" de dahil olmak üzere bir dizi yeni özellik sayesinde benzeri görülmemiş konumlandırma, navigasyon ve zamanlama yetenekleri sunacaklar.",
-      "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/new-brain-for-galileo",
-      "published": "2026-12-21T15:12:00+00:00",
-      "translated": true
-    },
-    {
       "id": "shgm",
       "source": "SHGM",
       "category": "Havacılık",
@@ -392,83 +409,6 @@
       "summary": "Kurumsal bilgi varlıklarının korunması ve bilgi güvenliği süreçlerinin etkin şekilde yönetilmesi amacıyla Bilgi Güvenliği Politikası yayımlanmıştır. ISO/IEC 27001:2022 standardı esas alınarak hazırlanan politika ile bilgi güvenliği risklerinin etkin…",
       "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7715-bilgi-guvenligi-politikasi-yayimlanmistir",
       "published": "2026-11-26T13:20:15+00:00",
-      "translated": true
-    },
-    {
-      "id": "shgm",
-      "source": "SHGM",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "Sözleşmeli Personel Alımı Sözlü Değerlendirmeye Katılmaya Hak Kazanan Adaylar hakkında",
-      "summary": "Genel Müdürlüğümüzce 08/09/2026 tarihinde yayımlanan sözleşmeli personel alım ilanı kapsamında yapılan yazılı sınav aşaması tamamlanmış olup, sözlü değerlendirmeye katılmaya hak kazanan adaylar aşağıdaki linkte listelenmiştir. İlanen duyurulur. İlan…",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7705-sozlesmeli-personel-alimi-sozlu-degerlendirmeye-katilmaya-hak-kazanan-adaylar-hakkinda",
-      "published": "2026-11-19T06:26:00+00:00",
-      "translated": true
-    },
-    {
-      "id": "shgm",
-      "source": "SHGM",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "SHY-CNS/MÂNİA Yönetmeliği Yayımlanmıştır",
-      "summary": "Haberleşme, Seyrüsefer Ve Gözetim Sistemleri Mânia Kriterleri Hakkında Yönetmelik (SHY-CNS/MÂNİA) yayımlanmıştır. https://www.resmigazete.gov.tr/eskiler/2026/11/20261105-1.htm Kamuoyuna saygıyla duyurulur.",
-      "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7700-shy-cns-mani-a-yonetmeligi-yayimlanmistir",
-      "published": "2026-11-11T11:19:38+00:00",
-      "translated": true
-    },
-    {
-      "id": "pegasus-basin",
-      "source": "Pegasus",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "RAKAMLAR İLE PEGASUS",
-      "summary": "Pegasus resmi basın/haber duyurusu: RAKAMLAR İLE PEGASUS.",
-      "url": "https://www.flypgs.com/basin-odasi/rakamlar-ile-pegasus",
-      "published": "",
-      "translated": true
-    },
-    {
-      "id": "pegasus-basin",
-      "source": "Pegasus",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "REKLAM, HİZMET ALIMI VE SPONSORLUKLAR",
-      "summary": "Pegasus resmi basın/haber duyurusu: REKLAM, HİZMET ALIMI VE SPONSORLUKLAR.",
-      "url": "https://www.flypgs.com/basin-odasi/reklam-hizmet-alimi-ve-sponsorluklar",
-      "published": "",
-      "translated": true
-    },
-    {
-      "id": "pegasus-basin",
-      "source": "Pegasus",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "Pegasus’tan Hitit iş birliğiyle havacılıkta yeni nesil satış teknolojilerine geçiş",
-      "summary": "Pegasus resmi basın/haber duyurusu: Pegasus’tan Hitit iş birliğiyle havacılıkta yeni nesil satış teknolojilerine geçiş.",
-      "url": "https://www.flypgs.com/basin-odasi/bultenler/pegasustan-hitit-is-birligiyle-havacilikta-yeni-nesil-satis-teknolojilerine-gecis",
-      "published": "",
-      "translated": true
-    },
-    {
-      "id": "pegasus-basin",
-      "source": "Pegasus",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "Pegasus ve UC Berkeley, yapay zekayla seyahatin geleceğini tasarlıyor",
-      "summary": "Pegasus resmi basın/haber duyurusu: Pegasus ve UC Berkeley, yapay zekayla seyahatin geleceğini tasarlıyor.",
-      "url": "https://www.flypgs.com/basin-odasi/bultenler/pegasus-ve-uc-berkeley-yapay-zekayla-seyahatin-gelecegini-tasarliyor",
-      "published": "",
-      "translated": true
-    },
-    {
-      "id": "pegasus-basin",
-      "source": "Pegasus",
-      "category": "Havacılık",
-      "region": "TR",
-      "title": "Mehmet T. Nane, ICAO Küresel Elçisi olarak görevlendirildi",
-      "summary": "Pegasus resmi basın/haber duyurusu: Mehmet T. Nane, ICAO Küresel Elçisi olarak görevlendirildi.",
-      "url": "https://www.flypgs.com/basin-odasi/bultenler/mehmet-t-nane-icao-kuresel-elcisi-olarak-gorevlendirildi",
-      "published": "",
       "translated": true
     }
   ]
