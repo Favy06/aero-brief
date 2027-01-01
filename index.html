@@ -1020,16 +1020,19 @@
     document.getElementById("source-filter").onchange = e => { selectedSource = e.target.value; render(); };
 
     updateSavedCount();
-
-    fetch(`./docs/news.json?v=${Date.now()}`, { cache: "no-store" })
+         fetch(`./docs/news.json?v=${Date.now()}`, { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(d => {
         items = Array.isArray(d) ? d : (Array.isArray(d.items) ? d.items : []);
         counts = (d && typeof d.counts === "object" && d.counts !== null) ? d.counts : {};
-        sourcesHealth = Array.isArray(d.sourcesHealth) ? d.sourcesHealth : (Array.isArray(d.health) ? d.health : []);
+        sourcesHealth = Array.isArray(d.sources_health)
+          ? d.sources_health
+          : (Array.isArray(d.sourcesHealth)
+            ? d.sourcesHealth
+            : (Array.isArray(d.health) ? d.health : []));
 
         const updatedEl = document.getElementById("updated");
-        const rawUpdated = d && (d.updatedAt || d.updated || d.generatedAt);
+        const rawUpdated = d && (d.updated_at || d.updatedAt || d.updated || d.generatedAt);
         updatedEl.textContent = rawUpdated ? `Güncellendi: ${formatDate(rawUpdated)}` : "Akış güncel";
 
         populateDropdowns();
