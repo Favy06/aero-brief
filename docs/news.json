@@ -1,8 +1,8 @@
 {
   "brand": "FavKarman",
-  "updated_at": "2027-01-01T11:30:16.842815+00:00",
+  "updated_at": "2027-01-01T11:43:40.259810+00:00",
   "counts": {
-    "Havacılık": 8,
+    "Havacılık": 18,
     "Uzay": 16
   },
   "sources_health": [
@@ -51,11 +51,51 @@
     {
       "id": "tua",
       "name": "TUA",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "id": "simple-flying",
+      "name": "Simple Flying",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "id": "aerotime",
+      "name": "AeroTime",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "id": "faa-news",
+      "name": "FAA News",
       "status": "disabled",
       "count": 0
     }
   ],
   "items": [
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "McDonnell Douglas, Boeing Devralmadan Önce 2.400'den Fazla DC-9 Ailesi Jeti Üretti",
+      "summary": "DC-9'un üretim geçmişi ve sonuncusu hattan çıkana kadar 40 yıldan fazla bir süre boyunca nasıl korunduğu.",
+      "url": "https://simpleflying.com/mcdonnell-douglas-built-2400-dc-9-family-jets-before-boeing-took-over/",
+      "published": "2027-01-01T09:00:20+00:00",
+      "translated": true
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "ABD'nin 3 Bölgesel Jeti Bir Haftada 53 Defa Uçtu: Nereye Gittiklerini Takip Ettik",
+      "summary": "Bölgesel uçaklar ABD yurt içi havacılığının tam kalbinde yer alıyor.",
+      "url": "https://simpleflying.com/3-us-regional-jets-53-flights-single-week/",
+      "published": "2027-01-01T06:00:20+00:00",
+      "translated": true
+    },
     {
       "id": "nasa-news",
       "source": "NASA Haberler",
@@ -90,6 +130,39 @@
       "translated": true
     },
     {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Havayollarına Her Yıl Uçak Başına 450.000 Dolar Tasarruf Sağlayan Rolls-Royce Motor Düzeltmesi",
+      "summary": "Rolls-Royce motorları son yıllarda sorunlardan ve tartışmalardan payına düşeni aldı. Artık üretici müşterilerin güvenini yeniden kazandı.",
+      "url": "https://simpleflying.com/rolls-royce-engine-fix-saves-airlines-year/",
+      "published": "2027-01-01T03:00:31+00:00",
+      "translated": true
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Rapora göre Airbus, Yılın Son 3 Ayında Jetlerin Yaklaşık %40'ını Teslimatı Durdurmak İstiyor",
+      "summary": "Airbus, bir başka kış mücadelesinin ardından 2027 ve sonrasına yönelik stratejisini yeniden düşünüyor.",
+      "url": "https://simpleflying.com/airbus-wants-stop-delivering-neary-40-percent-jets-last-3-months-year-report/",
+      "published": "2027-01-01T02:05:20+00:00",
+      "translated": true
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Aynı Emirates Airbus A380 Business Class Koltuğunun Fiyatı Neden Rezervasyon Yaptığınıza Bağlı Olarak 2.500 Dolar Veya 10.000 Dolar Olabilir?",
+      "summary": "Cevap büyük ölçüde havayolunun kullandığı fiyatlandırma stratejisine bağlı.",
+      "url": "https://simpleflying.com/why-same-emirates-airbus-a380-business-class-seat-cost-2500-10000-depending-book/",
+      "published": "2027-01-01T02:00:20+00:00",
+      "translated": true
+    },
+    {
       "id": "shgm",
       "source": "SHGM",
       "category": "Havacılık",
@@ -98,6 +171,17 @@
       "summary": "2027 Yılı Hizmet Tarifesi için tıklayınız.",
       "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7736-2027-yili-hizmet-tarifesi-yayimlanmistir",
       "published": "2026-12-31T22:45:37+00:00",
+      "translated": true
+    },
+    {
+      "id": "aerotime",
+      "source": "AeroTime",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "King Air kazasında Ekvador havaalanında 83 gün içindeki ikinci kazada iki kişi öldü",
+      "summary": "Ekvador Hava Kuvvetleri'ne ait Beechcraft King Air 350i uçağının devrilmesi sonucu iki kişi öldü ve üç kişi de yaralandı… King Air'in Ekvador havaalanında 83 gün içinde meydana gelen ikinci kazada iki kişinin ölümüne neden olduğu kaza sonrası ilk haber AeroTime'da ortaya çıktı.",
+      "url": "https://www.aerotime.aero/articles/king-air-crash-ecuador-cuenca-airport-two-killed",
+      "published": "2026-12-31T17:30:41+00:00",
       "translated": true
     },
     {
@@ -112,6 +196,28 @@
       "translated": true
     },
     {
+      "id": "aerotime",
+      "source": "AeroTime",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "ABD havayolları Trump'a Embraer jetlerine yönelik teklif edilen yüzde 10'luk gümrük vergisini düşürme çağrısında bulundu",
+      "summary": "ABD havayolları Trump yönetimini Brezilya'dan ithal edilen uçaklara yönelik önerilen %10'luk tarifeyi kaldırmaya çağırıyor… ABD havayollarının Trump'ı Embraer jetleri için önerilen %10'luk vergiyi düşürmeye çağırması sonrası ilk olarak AeroTime'da ortaya çıktı.",
+      "url": "https://www.aerotime.aero/articles/us-airlines-trump-drop-10-percent-tariff-embraer-jets",
+      "published": "2026-12-31T16:28:47+00:00",
+      "translated": true
+    },
+    {
+      "id": "aerotime",
+      "source": "AeroTime",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "ABD Başkanı, DCA havada yaşanan trajediden yaklaşık iki yıl sonra ROTOR Yasasını yasalaştırdı",
+      "summary": "ABD Başkanı Donald Trump, bu sorunu çözmek amacıyla yeni havacılık güvenliği mevzuatını yasalaştırdı… ABD Başkanı görevi, DCA hava trajedisinin AeroTime'da ilk kez ortaya çıkmasından yaklaşık iki yıl sonra ROTOR Yasasını yasalaştırdı.",
+      "url": "https://www.aerotime.aero/articles/us-president-donald-trump-signs-rotor-act-dca-midair-tragedy",
+      "published": "2026-12-31T16:23:20+00:00",
+      "translated": true
+    },
+    {
       "id": "nasa-news",
       "source": "NASA Haberler",
       "category": "Uzay",
@@ -123,6 +229,17 @@
       "translated": true
     },
     {
+      "id": "aerotime",
+      "source": "AeroTime",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Air Europa ve AerCap, 17'ye kadar A350'yi finanse etmek için 'yenilikçi' ittifak kurdu",
+      "summary": "Air Europa ve kiralayan AerCap, 17'ye kadar A350'yi finanse etmek için 'yenilikçi' 50:50 ortak girişim kurdu… Post Air Europa ve AerCap, 17'ye kadar A350'yi finanse etmek için 'yenilikçi' ittifak oluşturuyor, ilk olarak AeroTime'da ortaya çıktı.",
+      "url": "https://www.aerotime.aero/articles/air-europa-aercap-joint-venture-finance-airbus-a350s",
+      "published": "2026-12-31T14:38:23+00:00",
+      "translated": true
+    },
+    {
       "id": "esa-haberler",
       "source": "ESA Haberler",
       "category": "Uzay",
@@ -131,6 +248,17 @@
       "summary": "Avrupa Uzay Ajansı'nın gezegen savunmasına yönelik Hera misyonundan alınan bu son görüntü, hedef Didymos ve Dimorphos asteroitlerine ilişkin standart görüşü tersine çeviriyor: Güneş'ten gelen alt ışık, her tümsek ve kırışıklığı abartıyor; tıpkı birisinin el fenerini tutması gibi...",
       "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
       "published": "2026-12-31T13:54:01+00:00",
+      "translated": true
+    },
+    {
+      "id": "aerotime",
+      "source": "AeroTime",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Türk Hava Yolları Airbus siparişini yeniden şekillendirdi, 25 adet A350-900'ü A350-1000'e çevirdi",
+      "summary": "Türk Hava Yolları, Airbus ile sipariş defterini A350-1000 geniş gövde sayısını artırırken aynı zamanda azaltıyor... Türk Hava Yolları'nın Airbus siparişini yeniden şekillendirdiği, 25 adet A350-900'ü A350-1000'e çevirdiği yazısı ilk olarak AeroTime'da ortaya çıktı.",
+      "url": "https://www.aerotime.aero/articles/turkish-airlines-reshapes-airbus-order-switches-25-a350-900s-to-a350-1000s",
+      "published": "2026-12-31T13:22:48+00:00",
       "translated": true
     },
     {
