@@ -384,11 +384,23 @@ def main() -> int:
         url = (feed.get("url") or "").strip()
 
         if not enabled:
-            sources_health.append({"id": feed_id, "name": feed_name, "status": "disabled", "count": 0})
+            sources_health.append({
+                "id": feed_id,
+                "name": feed_name,
+                "status": "disabled",
+                "count": 0,
+                "reason": "Kapalı",
+            })
             continue
 
         if not is_valid_url(url):
-            sources_health.append({"id": feed_id, "name": feed_name, "status": "error", "count": 0})
+            sources_health.append({
+                "id": feed_id,
+                "name": feed_name,
+                "status": "error",
+                "count": 0,
+                "reason": "Geçersiz URL",
+            })
             continue
 
         try:
@@ -421,11 +433,33 @@ def main() -> int:
 
             collected.extend(filtered)
             status = "ok" if filtered else "empty"
+            reason = "" if filtered else "Boş yanıt / JS veya filtre"
             print(f"[{feed_id}] -> {status} ({len(filtered)} haber)")
-            sources_health.append({"id": feed_id, "name": feed_name, "status": status, "count": len(filtered)})
+            sources_health.append({
+                "id": feed_id,
+                "name": feed_name,
+                "status": status,
+                "count": len(filtered),
+                "reason": reason,
+            })
         except Exception as exc:
+            err_msg = str(exc)
+            if "403" in err_msg or "401" in err_msg:
+                reason = "WAF / Erişim engeli"
+            elif "SSL" in err_msg or "CERTIFICATE" in err_msg:
+                reason = "SSL hatası"
+            elif "timed out" in err_msg.lower():
+                reason = "Zaman aşımı"
+            else:
+                reason = "HTTP / Bağlantı hatası"
             print(f"Kaynak hatası [{feed_id}] ({url}): {exc}")
-            sources_health.append({"id": feed_id, "name": feed_name, "status": "error", "count": 0})
+            sources_health.append({
+                "id": feed_id,
+                "name": feed_name,
+                "status": "error",
+                "count": 0,
+                "reason": reason,
+            })
 
     deduped: list[dict] = []
     seen_batch = set()
