@@ -11,7 +11,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 FEEDS_PATH = os.environ.get("FEEDS_PATH", "data/feeds.json")
 OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "docs/news.json")
@@ -34,6 +34,10 @@ NOISE_PATTERNS = re.compile(
 MOJIBAKE_RE = re.compile(r"[ÃÄÅÐÑ][a-zA-Z\u0080-\u00ff]")
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
+ANCHOR_RE = re.compile(
+    r'<a\b[^>]*?href=["\']([^"\'#?]+)["\'][^>]*>(.*?)</a>',
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def is_valid_url(url: str) -> bool:
@@ -123,7 +127,7 @@ def write_atomic_json(target_path: str, payload) -> None:
         raise
 
 
-def fetch_xml(url: str, timeout: int = 20) -> bytes:
+def fetch_bytes(url: str, timeout: int = 20) -> bytes:
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
@@ -132,7 +136,7 @@ def fetch_xml(url: str, timeout: int = 20) -> bytes:
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8",
+            "Accept": "text/html,application/xhtml+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
         },
     )
@@ -189,6 +193,65 @@ def parse_feed_entries(xml_bytes: bytes, feed: dict) -> list[dict]:
                 "translated": region == "TR",
             }
         )
+    return parsed
+
+
+def parse_html_entries(html_bytes: bytes, feed: dict) -> list[dict]:
+    raw_html = html_bytes.decode("utf-8", errors="replace")
+    base_url = (feed.get("url") or "").strip()
+    base_clean = base_url.rstrip("/")
+    prefix = (feed.get("link_prefix") or "").strip().lower()
+    max_items = int(feed.get("max_items") or 6)
+    source = feed.get("name") or feed.get("id") or "Kaynak"
+    category = feed.get("category") or "Havacılık"
+    region = feed.get("region") or "TR"
+
+    seen_urls = set()
+    parsed = []
+
+    for match in ANCHOR_RE.finditer(raw_html):
+        href_raw = html.unescape(match.group(1)).strip()
+        inner_text = clean_text(match.group(2))
+        full_url = urljoin(base_url, href_raw)
+        url_clean = full_url.split("?")[0].rstrip("/")
+
+        if not is_valid_url(url_clean) or url_clean == base_clean or url_clean in seen_urls:
+            continue
+
+        parsed_u = urlparse(url_clean)
+        path_lower = parsed_u.path.lower()
+        if prefix and prefix not in path_lower:
+            continue
+        if len(parsed_u.path.strip("/").split("/")) < 2:
+            continue
+
+        # Menü/buton gibi çok kısa metinleri atla; gerekirse URL slug'ından başlık üret
+        if len(inner_text) < 18 or inner_text.lower() in ("devamını oku", "incele", "detay", "tümü", "haberler", "bültenler"):
+            slug = parsed_u.path.rstrip("/").split("/")[-1]
+            slug_clean = re.sub(r"[-_]+", " ", slug).strip()
+            if len(slug_clean) < 15:
+                continue
+            title = slug_clean[:1].upper() + slug_clean[1:]
+        else:
+            title = inner_text[:180]
+
+        seen_urls.add(url_clean)
+        parsed.append(
+            {
+                "id": feed.get("id", ""),
+                "source": source,
+                "category": category,
+                "region": region,
+                "title": title,
+                "summary": f"{source} resmi basın/haber duyurusu: {title}.",
+                "url": url_clean,
+                "published": "",
+                "translated": region == "TR",
+            }
+        )
+        if len(parsed) >= max_items:
+            break
+
     return parsed
 
 
@@ -250,7 +313,6 @@ def translate_to_tr(text: str, cache: dict) -> tuple[str, bool]:
         except Exception as exc:
             print(f"OpenAI çeviri uyarısı: {exc}")
 
-    # Ücretsiz yedek çevirici (API anahtarı yoksa veya hata verirse)
     try:
         time.sleep(0.35)
         translated = translate_free_gtx(text)
@@ -330,8 +392,12 @@ def main() -> int:
             continue
 
         try:
-            xml_bytes = fetch_xml(url)
-            entries = parse_feed_entries(xml_bytes, feed)
+            raw_bytes = fetch_bytes(url)
+            if feed.get("type") == "html":
+                entries = parse_html_entries(raw_bytes, feed)
+            else:
+                entries = parse_feed_entries(raw_bytes, feed)
+
             filtered = []
             for item in entries:
                 if NOISE_PATTERNS.search(f"{item['title']} {item['summary']}"):
@@ -339,7 +405,6 @@ def main() -> int:
                 clean_url = item["url"].split("?")[0].lower().rstrip("/")
                 prev = previous_by_url.get(clean_url)
 
-                # Önceden başarıyla çevrilmişse koru; çevrilmemişse tekrar çevirmeyi dene
                 if prev and prev.get("translated") is True:
                     filtered.append(prev)
                     continue
