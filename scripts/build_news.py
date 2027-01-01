@@ -10,7 +10,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from email.utils import parsed_to_datetime
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 FEEDS_PATH = os.environ.get("FEEDS_PATH", "data/feeds.json")
@@ -78,7 +78,7 @@ def parse_date(raw: str) -> str:
     if not val:
         return ""
     try:
-        dt = parsed_to_datetime(val)
+        dt = parsedate_to_datetime(val)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc).isoformat()
