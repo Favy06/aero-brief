@@ -1,9 +1,9 @@
 {
   "brand": "FavKarman",
-  "updated_at": "2027-01-02T03:12:24.348995+00:00",
+  "updated_at": "2027-01-02T09:06:50.204099+00:00",
   "counts": {
     "Havacılık": 18,
-    "Uzay": 11
+    "Uzay": 16
   },
   "sources_health": [
     {
@@ -46,7 +46,7 @@
       "name": "ICAO",
       "status": "error",
       "count": 0,
-      "reason": "HTTP / Bağlantı hatası"
+      "reason": "WAF / Erişim engeli"
     },
     {
       "id": "easa",
@@ -65,9 +65,9 @@
     {
       "id": "tua",
       "name": "TUA",
-      "status": "error",
-      "count": 0,
-      "reason": "HTTP / Bağlantı hatası"
+      "status": "ok",
+      "count": 5,
+      "reason": ""
     },
     {
       "id": "tubitak",
@@ -92,6 +92,50 @@
     }
   ],
   "items": [
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "Why The Boeing 737's Flat-Bottomed Engines Exist",
+      "summary": "How design decisions made six decades ago still shape the 737 today.",
+      "url": "https://simpleflying.com/why-boeing-737-flat-bottomed-engines-exist/",
+      "published": "2027-01-02T09:00:20+00:00",
+      "translated": false
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "5 Hours To Nowhere: United Flight To Tel Aviv U-Turns Over Atlantic After Strikes On Iran",
+      "summary": "Israel’s airspace notice took effect just over two hours after departure.",
+      "url": "https://simpleflying.com/united-airlines-flight-newark-tel-aviv-u-turn-strikes-iran/",
+      "published": "2027-01-02T07:36:24+00:00",
+      "translated": false
+    },
+    {
+      "id": "simple-flying",
+      "source": "Simple Flying",
+      "category": "Havacılık",
+      "region": "INT",
+      "title": "We Tracked The US Air Force's C-17 Globemasters For A Week: The Busiest Base Wasn't In America",
+      "summary": "The aircraft spent a lot of time across the Atlantic.",
+      "url": "https://simpleflying.com/us-air-force-c-17-tracked-week-where-they-went/",
+      "published": "2027-01-02T06:00:20+00:00",
+      "translated": false
+    },
+    {
+      "id": "nasa-news",
+      "source": "NASA Haberler",
+      "category": "Uzay",
+      "region": "INT",
+      "title": "APOD: 2027 January 2 – Galaxies in Space",
+      "summary": "APOD Science APOD APOD: 2027 January 2 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos!",
+      "url": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+      "published": "2027-01-02T05:05:00+00:00",
+      "translated": false
+    },
     {
       "id": "simple-flying",
       "source": "Simple Flying",
@@ -134,39 +178,6 @@
       "summary": "Dört savaş uçağının saatte 500 mil hızla mükemmel bir uyum içinde nasıl çekilip yana yattığını.",
       "url": "https://simpleflying.com/thunderbirds-fly-f-16s-18-inches-apart-tightest-formation/",
       "published": "2027-01-02T01:00:20+00:00",
-      "translated": true
-    },
-    {
-      "id": "simple-flying",
-      "source": "Simple Flying",
-      "category": "Havacılık",
-      "region": "INT",
-      "title": "230 Milyon Dolar: Newark Liberty'nin Dönüşümü Yeni Terminal B Planlarının Onaylanmasıyla İlerliyor",
-      "summary": "Liman İdaresi yeni bir uluslararası terminal tasarlamak için finansmanı onayladı ancak henüz açılış tarihi veya toplam maliyet yok.",
-      "url": "https://simpleflying.com/newark-liberty-transformation-advances-approval-new-terminal-b-plans/",
-      "published": "2027-01-02T00:26:08+00:00",
-      "translated": true
-    },
-    {
-      "id": "simple-flying",
-      "source": "Simple Flying",
-      "category": "Havacılık",
-      "region": "INT",
-      "title": "Bu Havayolunun Uçuş Görevlileri 38 Yıllık Tarihinde Uçakta Sihir Numaraları Yaptı: Artık Böyle Bir Şey Yok",
-      "summary": "Simple Flying kaynağından gelişmeler: Bu Havayolunun 38 Yıllık Tarihinde Uçuş Görevlileri Uçakta Sihir Numaraları Yaptı: Artık Yok.",
-      "url": "https://simpleflying.com/38-year-history-airline-flight-attendants-magic-tricks-onboard-now-doesnt-exist/",
-      "published": "2027-01-02T00:00:20+00:00",
-      "translated": true
-    },
-    {
-      "id": "simple-flying",
-      "source": "Simple Flying",
-      "category": "Havacılık",
-      "region": "INT",
-      "title": "Lufthansa, Boeing 747-8 ile yolcuları ne kadar süre uçurmayı planlıyor?",
-      "summary": "Lufthansa, Boeing 747-8'lerine yatırım yapıyor ancak Göklerin Kraliçesi gerçekte ne kadar süre hizmette kalacak?",
-      "url": "https://simpleflying.com/how-long-lufthansa-plan-fly-passengers-boeing-747-8/",
-      "published": "2027-01-01T23:00:20+00:00",
       "translated": true
     },
     {
@@ -302,17 +313,6 @@
       "translated": true
     },
     {
-      "id": "nasa-news",
-      "source": "NASA Haberler",
-      "category": "Uzay",
-      "region": "INT",
-      "title": "APOD: 31 Aralık 2026 – Lansmanlarla Geçen Bir Yıl",
-      "summary": "APOD Bilimi APOD APOD: 2026 31 Aralık – A… Bugünün APOD Arşivi Gönderimleri Ara APOD Takvimi RSS Eğitim Hakkında APOD Astronomisini Tartışın Günün Resmi Evreni keşfedin!",
-      "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
-      "published": "2026-12-31T05:05:00+00:00",
-      "translated": true
-    },
-    {
       "id": "esa-haberler",
       "source": "ESA Haberler",
       "category": "Uzay",
@@ -409,6 +409,61 @@
       "summary": "Kurumsal bilgi varlıklarının korunması ve bilgi güvenliği süreçlerinin etkin şekilde yönetilmesi amacıyla Bilgi Güvenliği Politikası yayımlanmıştır. ISO/IEC 27001:2022 standardı esas alınarak hazırlanan politika ile bilgi güvenliği risklerinin etkin…",
       "url": "https://web.shgm.gov.tr/tr/genel-duyurular/7715-bilgi-guvenligi-politikasi-yayimlanmistir",
       "published": "2026-11-26T13:20:15+00:00",
+      "translated": true
+    },
+    {
+      "id": "tua",
+      "source": "TUA",
+      "category": "Uzay",
+      "region": "TR",
+      "title": "Türkiye Uzay Ajansı 8 Yaşında 13 Aralık 2026 lg ...",
+      "summary": "TUA resmi basın/haber duyurusu: Türkiye Uzay Ajansı 8 Yaşında 13 Aralık 2026 lg ....",
+      "url": "https://tua.gov.tr/tr/haberler/turkiye-uzay-ajansi-8-yasinda",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "tua",
+      "source": "TUA",
+      "category": "Uzay",
+      "region": "TR",
+      "title": "Türkiye Uzay Ajansı, 8. Uluslararası Uzay Forumu’na katıldı 24 Kasım 2026",
+      "summary": "TUA resmi basın/haber duyurusu: Türkiye Uzay Ajansı, 8. Uluslararası Uzay Forumu’na katıldı 24 Kasım 2026.",
+      "url": "https://tua.gov.tr/tr/haberler/turkiye-uzay-ajansi-8-uluslararasi-uzay-forumu-na-katildi",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "tua",
+      "source": "TUA",
+      "category": "Uzay",
+      "region": "TR",
+      "title": "APSCO 20. Konsey Toplantısı ve 4. Liderlik Geliştirme Forumu Pekin’de Gerçekleştirildi 19 Kasım 2026",
+      "summary": "TUA resmi basın/haber duyurusu: APSCO 20. Konsey Toplantısı ve 4. Liderlik Geliştirme Forumu Pekin’de Gerçekleştirildi 19 Kasım 2026.",
+      "url": "https://tua.gov.tr/tr/haberler/apsco-20-konsey-toplantisi-ve-4-liderlik-gelistirme-forumu-pekin-de-gerceklestirildi",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "tua",
+      "source": "TUA",
+      "category": "Uzay",
+      "region": "TR",
+      "title": "TUA, COP31’de Uzay Teknolojileri ve İklim İçin Uluslararası İş Birliğine Katkı Sundu 12 Kasım 2026",
+      "summary": "TUA resmi basın/haber duyurusu: TUA, COP31’de Uzay Teknolojileri ve İklim İçin Uluslararası İş Birliğine Katkı Sundu 12 Kasım 2026.",
+      "url": "https://tua.gov.tr/tr/haberler/tua-cop31-de-uzay-teknolojileri-ve-iklim-icin-uluslararasi-is-birligine-katki-sundu",
+      "published": "",
+      "translated": true
+    },
+    {
+      "id": "tua",
+      "source": "TUA",
+      "category": "Uzay",
+      "region": "TR",
+      "title": "IAC 2026 ANTALYA’DA REKOR KATILIMLA TAMAMLANDI: UZAYIN GELECEĞİ TÜRKİYE’DE BULUŞTU 12 Ekim 2026",
+      "summary": "TUA resmi basın/haber duyurusu: IAC 2026 ANTALYA’DA REKOR KATILIMLA TAMAMLANDI: UZAYIN GELECEĞİ TÜRKİYE’DE BULUŞTU 12 Ekim 2026.",
+      "url": "https://tua.gov.tr/tr/haberler/iac-2026-antalya-da-rekor-katilimla-tamamlandi-uzayin-gelecegi-turkiye-de-bulustu",
+      "published": "",
       "translated": true
     }
   ]
